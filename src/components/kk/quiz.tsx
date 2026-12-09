@@ -11,7 +11,7 @@ import { clearTournamentFeedback, useTournamentFeedback } from '../../services/t
 export type QuizKind = 'city' | 'monument' | 'region';
 
 const MODE_ART = { city: img.modeCity, monument: img.modeMonument, region: img.modeRegion } as const;
-const MODE_TITLE: Record<QuizKind, string> = { city: 'CITY ID', monument: 'MONUMENT ID', region: 'REGION ID' };
+const MODE_TITLE: Record<QuizKind, string> = { city: 'CITY ID', monument: 'LANDMARK ID', region: 'REGION ID' };
 
 /** Card with the same look as the Home / Sfide cards. */
 export function KCard({ children, style }: { children: React.ReactNode; style?: object }) {

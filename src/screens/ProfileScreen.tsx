@@ -53,7 +53,7 @@ type MatchResult = {
 
 const MODE_LABELS: Record<string, Record<SupportedLocale, string>> = {
   city:{it:'Città ID',en:'City ID',es:'Ciudad ID',fr:'Ville ID',de:'Stadt-ID'},
-  monument:{it:'Monumento ID',en:'Monument ID',es:'Monumento ID',fr:'Monument ID',de:'Denkmal-ID'},
+  monument:{it:'Monumento ID',en:'Landmark ID',es:'Monumento ID',fr:'Monument ID',de:'Denkmal-ID'},
   region:{it:'Regione ID',en:'Region ID',es:'Región ID',fr:'Région ID',de:'Regionen-ID'},
 };
 

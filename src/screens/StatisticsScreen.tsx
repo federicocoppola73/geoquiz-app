@@ -11,7 +11,7 @@ type ModeStats = { matches: number; correctAnswers: number; totalQuestions: numb
 
 const MODES = [
   { id:'city', labels:{it:'CITTÀ',en:'CITIES',es:'CIUDADES',fr:'VILLES',de:'STÄDTE'} },
-  { id:'monument', labels:{it:'MONUMENTI',en:'MONUMENTS',es:'MONUMENTOS',fr:'MONUMENTS',de:'DENKMÄLER'} },
+  { id:'monument', labels:{it:'MONUMENTI',en:'LANDMARKS',es:'MONUMENTOS',fr:'MONUMENTS',de:'DENKMÄLER'} },
   { id:'region', labels:{it:'REGIONI',en:'REGIONS',es:'REGIONES',fr:'RÉGIONS',de:'REGIONEN'} },
 ] as const;
 

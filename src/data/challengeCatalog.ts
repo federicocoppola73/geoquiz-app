@@ -84,7 +84,7 @@ export const DAILY_TEMPLATES: DailyTemplate[] = [
 
 const DAILY_TITLES: Record<QuizMode, Localized> = {
   city: { it: 'Indovina la città', en: 'Guess the city', es: 'Adivina la ciudad', fr: 'Devine la ville', de: 'Errate die Stadt' },
-  monument: { it: 'Riconosci i monumenti', en: 'Spot the monuments', es: 'Reconoce los monumentos', fr: 'Reconnais les monuments', de: 'Erkenne die Bauwerke' },
+  monument: { it: 'Riconosci i monumenti', en: 'Spot the landmarks', es: 'Reconoce los monumentos', fr: 'Reconnais les monuments', de: 'Erkenne die Bauwerke' },
   region: { it: 'Indovina la regione', en: 'Guess the region', es: 'Adivina la región', fr: 'Devine la région', de: 'Errate die Region' },
 };
 
@@ -161,7 +161,7 @@ const METRIC_INFO: Record<MissionMetric, { icon: MissionIcon; title: Localized; 
   },
   monumentCorrect: {
     icon: 'trophy', title: { it: 'Occhio da guida', en: 'Guide’s Eye', es: 'Ojo de guía', fr: 'Œil de guide', de: 'Reiseführer-Blick' },
-    text: (l, n) => ({ it: `Riconosci ${n} monumenti`, en: `Spot ${n} monuments`, es: `Reconoce ${n} monumentos`, fr: `Reconnais ${n} monuments`, de: `Erkenne ${n} Bauwerke` })[l],
+    text: (l, n) => ({ it: `Riconosci ${n} monumenti`, en: `Spot ${n} landmarks`, es: `Reconoce ${n} monumentos`, fr: `Reconnais ${n} monuments`, de: `Erkenne ${n} Bauwerke` })[l],
   },
   regionCorrect: {
     icon: 'fire', title: { it: 'Esploratore', en: 'Explorer', es: 'Explorador', fr: 'Explorateur', de: 'Entdecker' },

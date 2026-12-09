@@ -30,7 +30,7 @@ type Props = {
 
 const MODES: { mode: QuizMode; name: string; icon: string }[] = [
   { mode: 'city', name: 'City ID', icon: '🏙️' },
-  { mode: 'monument', name: 'Monument ID', icon: '🏛️' },
+  { mode: 'monument', name: 'Landmark ID', icon: '🏛️' },
   { mode: 'region', name: 'Region ID', icon: '🗺️' },
 ];
 
