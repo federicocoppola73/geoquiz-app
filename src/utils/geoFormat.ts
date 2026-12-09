@@ -52,7 +52,7 @@ const fmtYear = (year: number, locale: SupportedLocale): string => (year < 0 ? `
 const fmtArea = (km2: number, locale: SupportedLocale): string => `${fmtNumber(km2, locale, km2 < 100 ? 1 : 0)} km²`;
 const fmtLength = (meters: number, locale: SupportedLocale): string => (meters >= 2000 ? `${fmtNumber(meters / 1000, locale, 1)} km` : `${fmtNumber(meters, locale, 0)} m`);
 
-/** Gli indizi dal piu' difficile al piu' facile; quelli senza dato nella voce non ci sono (il paese e' sempre fra gli ultimi). */
+/** Gli indizi dal piu' difficile al piu' facile; quelli senza dato nella voce non ci sono (il paese e' fra gli ultimi; per le regioni l'ultimo e' il capoluogo). */
 export function getGeoClues(item: GeoItem, data: GeoDataset, locale: SupportedLocale): GeoClue[] {
   const { names } = data;
   const nm = (id: string) => nameOfRef(names, id, locale);
@@ -80,8 +80,8 @@ export function getGeoClues(item: GeoItem, data: GeoDataset, locale: SupportedLo
     if (item.sup !== undefined) add('📐', GEO_CLUE.area[locale], fmtArea(item.sup, locale));
     const continent = GEO_CONTINENT[names.paesi[item.p]?.k ?? '']?.[locale];
     add('🧭', GEO_CLUE.continent[locale], continent);
-    add('🏛️', GEO_CLUE.capital[locale], list(item.cap));
     add('🌍', GEO_CLUE.country[locale], country);
+    add('🏛️', GEO_CLUE.capital[locale], list(item.cap));
   }
   return clues;
 }
