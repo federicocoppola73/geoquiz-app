@@ -14,6 +14,8 @@ export type RawGeo = {
   pop?: number; f?: number; alt?: number; sup?: number; r?: string[]; m?: string[];
   a?: number; arch?: string[]; st?: string[]; h?: number; len?: number; dove?: string[]; reg?: string[]; u?: number;
   cap?: string[]; cod?: string;
+  /** Tipologia del monumento (ponte, chiesa, castello...): codice Wikidata, il nome sta in `nomi`. */
+  t?: string;
 };
 export type GeoNames = { nomi: Record<string, string[]>; paesi: Record<string, { c: string; k: string }> };
 export type GeoItem = RawGeo & { id: string; kind: GeoKind; tier: 0 | 1 | 2; points: number; clueCount: number };
@@ -24,7 +26,8 @@ export const GEO_ROUND_LENGTH = 10;
 export const GEO_OPTIONS = 6;
 const BASE_POINTS = 100;
 const MAX_PER_COUNTRY = 2;
-const MIN_CLUES = 3;
+/** Indizi minimi perche' una voce possa uscire: i monumenti con pochi dati sono troppo difficili (6 = tipologia + almeno 5 dati). */
+const MIN_CLUES: Record<GeoKind, number> = { city: 3, monument: 6, region: 3 };
 const LANG_INDEX: Record<SupportedLocale, number> = { en: 0, it: 1, es: 2, fr: 3, de: 4 };
 
 const shuffle = <T,>(items: T[]): T[] => {
@@ -72,6 +75,7 @@ export function getGeoClues(item: GeoItem, data: GeoDataset, locale: SupportedLo
     add('✏️', GEO_CLUE.architect[locale], list(item.arch));
     if (item.h !== undefined) add('📏', GEO_CLUE.height[locale], `${fmtNumber(item.h, locale)} m`);
     else if (item.len !== undefined) add('📏', GEO_CLUE.length[locale], fmtLength(item.len, locale));
+    if (item.t) add('🏛️', GEO_CLUE.kind[locale], nm(item.t));
     add('📍', GEO_CLUE.zone[locale], list(item.reg, item.p));
     add('🌍', GEO_CLUE.country[locale], country);
     add('🏙️', GEO_CLUE.place[locale], list(item.dove));
@@ -153,7 +157,9 @@ export type GeoQuestion = { item: GeoItem; options: GeoItem[] };
 
 /** Un giro di 10 domande: fasce dosate, al massimo 2 voci per paese, mai due voci con lo stesso nome. */
 export function createGeoRound(kind: GeoKind, data: GeoDataset): GeoQuestion[] {
-  const usable = data.items[kind].filter((item) => item.clueCount >= MIN_CLUES);
+  // Finche' i dati scaricati non hanno la tipologia dei monumenti manca un indizio: la soglia scende di uno.
+  const minClues = MIN_CLUES[kind] - (kind === 'monument' && !data.items.monument.some((item) => item.t) ? 1 : 0);
+  const usable = data.items[kind].filter((item) => item.clueCount >= minClues);
   const quotas = PEOPLE_MIX.flatMap((share, tier) => Array<number>(Math.round(share * GEO_ROUND_LENGTH)).fill(tier)).slice(0, GEO_ROUND_LENGTH);
   while (quotas.length < GEO_ROUND_LENGTH) quotas.push(0);
   const perCountry = new Map<string, number>();

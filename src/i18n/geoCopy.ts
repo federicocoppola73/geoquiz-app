@@ -33,6 +33,7 @@ export const GEO_CLUE = {
   length: l('Lunghezza', 'Length', 'Longitud', 'Longueur', 'Länge'),
   place: l('Città', 'City', 'Ciudad', 'Ville', 'Stadt'),
   continent: l('Continente', 'Continent', 'Continente', 'Continent', 'Kontinent'),
+  kind: l('Tipo', 'Type', 'Tipo', 'Type', 'Art'),
   capital: l('Capoluogo', 'Capital', 'Capital', 'Chef-lieu', 'Hauptort'),
 } as const;
 
