@@ -23,6 +23,6 @@ python tools/dati/incorpora_dati.py ../geoquiz-data/generated
 ## Da configurare prima del lancio
 
 - Un progetto Firebase proprio (Auth, Firestore, Functions): compilare `.env` come da `.env.example`, aggiornare `.firebaserc`, pubblicare `firestore.rules` e `functions`.
-- `google-services.json` (Android) e l'URL scheme iOS di Google Sign-In in `app.json`.
+- `google-services.json` (Android) e l'URL scheme iOS di Google Sign-In in `app.json` (ora c'è un valore provvisorio `…-provvisorio`, solo per far partire l'app: va sostituito con quello vero del progetto Firebase prima di una build iOS).
 - Progetto EAS (`eas init`), nome e identificatori (`com.geoquiz.app` è provvisorio).
 - Icona e splash in `assets/brand/` (ora sono ancora quelle di Kit & Kick).
