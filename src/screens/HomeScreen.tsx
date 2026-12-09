@@ -39,8 +39,8 @@ export default function HomeScreen({ locale, xp, level, hints, dailyChallenge, d
   const backdrop = (
     <View pointerEvents="none" style={StyleSheet.absoluteFill}>
       <Image source={img.bgHomeTop} resizeMode="cover" style={{ position: 'absolute', left: 0, top: s(-3), width: '100%', height: s(224) }} />
-      <LinearGradient colors={[kk.bgTop, 'rgba(4,40,78,0)']} style={{ position: 'absolute', left: 0, right: 0, top: s(-6), height: s(34) }} />
-      <LinearGradient colors={['rgba(0,46,96,0)', kk.bgMid]} style={{ position: 'absolute', left: 0, right: 0, top: s(190), height: s(36) }} />
+      <LinearGradient colors={[kk.bgTop, 'rgba(14,92,181,0)']} style={{ position: 'absolute', left: 0, right: 0, top: s(-6), height: s(34) }} />
+      <LinearGradient colors={['rgba(15,99,191,0)', kk.bgMid]} style={{ position: 'absolute', left: 0, right: 0, top: s(190), height: s(36) }} />
     </View>
   );
 
@@ -48,7 +48,7 @@ export default function HomeScreen({ locale, xp, level, hints, dailyChallenge, d
     <KKScreen locale={locale} activeTab="home" onTabPress={onTabPress} backdrop={backdrop}>
       {/* HERO: logo, greeting (the character is part of the backdrop) */}
       <View style={{ height: s(218) }}>
-        <Image source={img.logo} resizeMode="contain" style={{ position: 'absolute', left: s(14), top: s(2), width: s(162), height: s(94) }} />
+        <Image source={img.logo} resizeMode="contain" style={{ position: 'absolute', left: s(16), top: s(6), width: s(88), height: s(88) }} />
         <Pressable onPress={onOpenSettings} accessibilityRole="button" accessibilityLabel={t.settings} style={[styles.gear, { right: s(15), top: s(5), width: s(38), height: s(38), borderRadius: s(19) }]}>
           <Image source={img.iconGear} resizeMode="contain" style={{ width: s(23), height: s(23) }} />
         </Pressable>

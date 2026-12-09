@@ -2,14 +2,14 @@ import { useWindowDimensions } from 'react-native';
 
 /** Palette of the "Kit & Kick" 2026 UI (Home, Sfide, Gioca). Sampled from the approved mockup. */
 export const kk = {
-  bgTop: '#04284E',
-  bgMid: '#002E60',
-  bgLow: '#012047',
-  bgBottom: '#011630',
+  bgTop: '#0E5CB5',
+  bgMid: '#0F63BF',
+  bgLow: '#0C509E',
+  bgBottom: '#093F80',
   card: '#0A2D56',
   cardDark: '#07224A',
   cardBorder: 'rgba(96,150,215,0.38)',
-  tabBar: '#001C3C',
+  tabBar: '#0A3F7E',
   tabBorder: 'rgba(110,165,230,0.40)',
   yellow: '#FFD21F',
   yellowTop: '#FFDC23',
@@ -21,7 +21,7 @@ export const kk = {
   green: '#6BE624',
   greenBadgeA: '#4FB01C',
   greenBadgeB: '#058C42',
-  track: '#06223E',
+  track: '#0A3466',
 } as const;
 
 /** Font families loaded in App.tsx (Barlow family, closest match to the mockup lettering). */
