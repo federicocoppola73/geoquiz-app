@@ -2,10 +2,10 @@ import { useWindowDimensions } from 'react-native';
 
 /** Palette of the "Kit & Kick" 2026 UI (Home, Sfide, Gioca). Sampled from the approved mockup. */
 export const kk = {
-  bgTop: '#0E5CB5',
-  bgMid: '#0F63BF',
-  bgLow: '#0C509E',
-  bgBottom: '#093F80',
+  bgTop: '#2C8CE0',
+  bgMid: '#1673CF',
+  bgLow: '#0D56A8',
+  bgBottom: '#072F66',
   card: '#0A2D56',
   cardDark: '#07224A',
   cardBorder: 'rgba(96,150,215,0.38)',

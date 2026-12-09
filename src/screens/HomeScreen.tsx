@@ -39,8 +39,8 @@ export default function HomeScreen({ locale, xp, level, hints, dailyChallenge, d
   const backdrop = (
     <View pointerEvents="none" style={StyleSheet.absoluteFill}>
       <Image source={img.bgHomeTop} resizeMode="cover" style={{ position: 'absolute', left: 0, top: s(-3), width: '100%', height: s(224) }} />
-      <LinearGradient colors={[kk.bgTop, 'rgba(14,92,181,0)']} style={{ position: 'absolute', left: 0, right: 0, top: s(-6), height: s(34) }} />
-      <LinearGradient colors={['rgba(15,99,191,0)', kk.bgMid]} style={{ position: 'absolute', left: 0, right: 0, top: s(190), height: s(36) }} />
+      <LinearGradient colors={[kk.bgTop, 'rgba(44,140,224,0)']} style={{ position: 'absolute', left: 0, right: 0, top: s(-6), height: s(34) }} />
+      <LinearGradient colors={['rgba(22,115,207,0)', kk.bgMid]} style={{ position: 'absolute', left: 0, right: 0, top: s(190), height: s(36) }} />
     </View>
   );
 
