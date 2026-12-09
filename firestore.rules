@@ -301,9 +301,94 @@ service cloud.firestore {
               && bonusId.matches('^daily_[0-9]{4}-[0-9]{2}-[0-9]{2}$'))
             || (request.resource.data.kind == 'weekly'
               && bonusId.matches('^weekly_[0-9]{4}-[0-9]{2}-[0-9]{2}_[a-z0-9-]+$'))
+            // Doppione della figurina del giorno: l'album deve essere aggiornato nella stessa transazione.
+            || (request.resource.data.kind == 'card'
+              && request.resource.data.xp is int
+              && request.resource.data.xp >= 5 && request.resource.data.xp <= 25
+              && request.resource.data.xp % 5 == 0
+              && bonusId == 'card_' + getAfter(/databases/$(database)/documents/users/$(userId)/collections/state).data.lastDay)
           );
 
         allow update: if false;
+        allow delete: if request.auth != null && request.auth.uid == userId;
+      }
+
+      // Raccolta figurine: users/{uid}/collections/{album} = { counts, updatedAt } e users/{uid}/collections/state = { lastDay, duplicatesInARow, updatedAt }.
+      // Una figurina al giorno: lo stato cambia giorno nella stessa transazione, solo dopo il premio giornaliero della stessa data.
+      match /collections/{albumId} {
+        function dailyDate() {
+          return getAfter(/databases/$(database)/documents/users/$(userId)/gameState/main).data.dailyClaimDate;
+        }
+        function validState() {
+          return request.resource.data.keys().hasOnly(['lastDay', 'duplicatesInARow', 'updatedAt'])
+            && request.resource.data.keys().hasAll(['lastDay', 'duplicatesInARow', 'updatedAt'])
+            && request.resource.data.lastDay is string
+            && request.resource.data.lastDay == dailyDate()
+            && request.resource.data.duplicatesInARow is int
+            && request.resource.data.duplicatesInARow >= 0
+            && request.resource.data.updatedAt == request.time;
+        }
+        function stateChangesToday() {
+          let statePath = /databases/$(database)/documents/users/$(userId)/collections/state;
+          return existsAfter(statePath)
+            && (!exists(statePath) || getAfter(statePath).data.lastDay != get(statePath).data.lastDay);
+        }
+        function validAlbumShape() {
+          return request.resource.data.keys().hasOnly(['counts', 'updatedAt'])
+            && request.resource.data.keys().hasAll(['counts', 'updatedAt'])
+            && request.resource.data.counts is map
+            && request.resource.data.updatedAt == request.time
+            && stateChangesToday();
+        }
+        function mondoKeys() { return request.resource.data.counts.keys().hasOnly(['m01', 'm02', 'm03', 'm04', 'm05', 'm06', 'm07', 'm08', 'm09', 'm10']); }
+        function mondoCreate() { return mondoKeys() && (request.resource.data.counts.get('m01', 0) + request.resource.data.counts.get('m02', 0) + request.resource.data.counts.get('m03', 0) + request.resource.data.counts.get('m04', 0) + request.resource.data.counts.get('m05', 0) + request.resource.data.counts.get('m06', 0) + request.resource.data.counts.get('m07', 0) + request.resource.data.counts.get('m08', 0) + request.resource.data.counts.get('m09', 0) + request.resource.data.counts.get('m10', 0)) == 1; }
+        function mondoUpdate() {
+          return mondoKeys()
+            && request.resource.data.counts.get('m01', 0) >= resource.data.counts.get('m01', 0) && request.resource.data.counts.get('m02', 0) >= resource.data.counts.get('m02', 0) && request.resource.data.counts.get('m03', 0) >= resource.data.counts.get('m03', 0) && request.resource.data.counts.get('m04', 0) >= resource.data.counts.get('m04', 0) && request.resource.data.counts.get('m05', 0) >= resource.data.counts.get('m05', 0) && request.resource.data.counts.get('m06', 0) >= resource.data.counts.get('m06', 0) && request.resource.data.counts.get('m07', 0) >= resource.data.counts.get('m07', 0) && request.resource.data.counts.get('m08', 0) >= resource.data.counts.get('m08', 0) && request.resource.data.counts.get('m09', 0) >= resource.data.counts.get('m09', 0) && request.resource.data.counts.get('m10', 0) >= resource.data.counts.get('m10', 0)
+            && ((request.resource.data.counts.get('m01', 0) - resource.data.counts.get('m01', 0)) + (request.resource.data.counts.get('m02', 0) - resource.data.counts.get('m02', 0)) + (request.resource.data.counts.get('m03', 0) - resource.data.counts.get('m03', 0)) + (request.resource.data.counts.get('m04', 0) - resource.data.counts.get('m04', 0)) + (request.resource.data.counts.get('m05', 0) - resource.data.counts.get('m05', 0)) + (request.resource.data.counts.get('m06', 0) - resource.data.counts.get('m06', 0)) + (request.resource.data.counts.get('m07', 0) - resource.data.counts.get('m07', 0)) + (request.resource.data.counts.get('m08', 0) - resource.data.counts.get('m08', 0)) + (request.resource.data.counts.get('m09', 0) - resource.data.counts.get('m09', 0)) + (request.resource.data.counts.get('m10', 0) - resource.data.counts.get('m10', 0))) == 1;
+        }
+
+        function usaKeys() { return request.resource.data.counts.keys().hasOnly(['u01', 'u02', 'u03', 'u04', 'u05', 'u06', 'u07', 'u08', 'u09', 'u10']); }
+        function usaCreate() { return usaKeys() && (request.resource.data.counts.get('u01', 0) + request.resource.data.counts.get('u02', 0) + request.resource.data.counts.get('u03', 0) + request.resource.data.counts.get('u04', 0) + request.resource.data.counts.get('u05', 0) + request.resource.data.counts.get('u06', 0) + request.resource.data.counts.get('u07', 0) + request.resource.data.counts.get('u08', 0) + request.resource.data.counts.get('u09', 0) + request.resource.data.counts.get('u10', 0)) == 1; }
+        function usaUpdate() {
+          return usaKeys()
+            && request.resource.data.counts.get('u01', 0) >= resource.data.counts.get('u01', 0) && request.resource.data.counts.get('u02', 0) >= resource.data.counts.get('u02', 0) && request.resource.data.counts.get('u03', 0) >= resource.data.counts.get('u03', 0) && request.resource.data.counts.get('u04', 0) >= resource.data.counts.get('u04', 0) && request.resource.data.counts.get('u05', 0) >= resource.data.counts.get('u05', 0) && request.resource.data.counts.get('u06', 0) >= resource.data.counts.get('u06', 0) && request.resource.data.counts.get('u07', 0) >= resource.data.counts.get('u07', 0) && request.resource.data.counts.get('u08', 0) >= resource.data.counts.get('u08', 0) && request.resource.data.counts.get('u09', 0) >= resource.data.counts.get('u09', 0) && request.resource.data.counts.get('u10', 0) >= resource.data.counts.get('u10', 0)
+            && ((request.resource.data.counts.get('u01', 0) - resource.data.counts.get('u01', 0)) + (request.resource.data.counts.get('u02', 0) - resource.data.counts.get('u02', 0)) + (request.resource.data.counts.get('u03', 0) - resource.data.counts.get('u03', 0)) + (request.resource.data.counts.get('u04', 0) - resource.data.counts.get('u04', 0)) + (request.resource.data.counts.get('u05', 0) - resource.data.counts.get('u05', 0)) + (request.resource.data.counts.get('u06', 0) - resource.data.counts.get('u06', 0)) + (request.resource.data.counts.get('u07', 0) - resource.data.counts.get('u07', 0)) + (request.resource.data.counts.get('u08', 0) - resource.data.counts.get('u08', 0)) + (request.resource.data.counts.get('u09', 0) - resource.data.counts.get('u09', 0)) + (request.resource.data.counts.get('u10', 0) - resource.data.counts.get('u10', 0))) == 1;
+        }
+
+        function naturaKeys() { return request.resource.data.counts.keys().hasOnly(['n01', 'n02', 'n03', 'n04', 'n05', 'n06', 'n07', 'n08', 'n09', 'n10']); }
+        function naturaCreate() { return naturaKeys() && (request.resource.data.counts.get('n01', 0) + request.resource.data.counts.get('n02', 0) + request.resource.data.counts.get('n03', 0) + request.resource.data.counts.get('n04', 0) + request.resource.data.counts.get('n05', 0) + request.resource.data.counts.get('n06', 0) + request.resource.data.counts.get('n07', 0) + request.resource.data.counts.get('n08', 0) + request.resource.data.counts.get('n09', 0) + request.resource.data.counts.get('n10', 0)) == 1; }
+        function naturaUpdate() {
+          return naturaKeys()
+            && request.resource.data.counts.get('n01', 0) >= resource.data.counts.get('n01', 0) && request.resource.data.counts.get('n02', 0) >= resource.data.counts.get('n02', 0) && request.resource.data.counts.get('n03', 0) >= resource.data.counts.get('n03', 0) && request.resource.data.counts.get('n04', 0) >= resource.data.counts.get('n04', 0) && request.resource.data.counts.get('n05', 0) >= resource.data.counts.get('n05', 0) && request.resource.data.counts.get('n06', 0) >= resource.data.counts.get('n06', 0) && request.resource.data.counts.get('n07', 0) >= resource.data.counts.get('n07', 0) && request.resource.data.counts.get('n08', 0) >= resource.data.counts.get('n08', 0) && request.resource.data.counts.get('n09', 0) >= resource.data.counts.get('n09', 0) && request.resource.data.counts.get('n10', 0) >= resource.data.counts.get('n10', 0)
+            && ((request.resource.data.counts.get('n01', 0) - resource.data.counts.get('n01', 0)) + (request.resource.data.counts.get('n02', 0) - resource.data.counts.get('n02', 0)) + (request.resource.data.counts.get('n03', 0) - resource.data.counts.get('n03', 0)) + (request.resource.data.counts.get('n04', 0) - resource.data.counts.get('n04', 0)) + (request.resource.data.counts.get('n05', 0) - resource.data.counts.get('n05', 0)) + (request.resource.data.counts.get('n06', 0) - resource.data.counts.get('n06', 0)) + (request.resource.data.counts.get('n07', 0) - resource.data.counts.get('n07', 0)) + (request.resource.data.counts.get('n08', 0) - resource.data.counts.get('n08', 0)) + (request.resource.data.counts.get('n09', 0) - resource.data.counts.get('n09', 0)) + (request.resource.data.counts.get('n10', 0) - resource.data.counts.get('n10', 0))) == 1;
+        }
+
+        // Avatar del profilo: solo cosmetico, visibile solo al proprietario.
+        function validAvatar() {
+          return request.resource.data.keys().hasOnly(['choice', 'updatedAt'])
+            && request.resource.data.keys().hasAll(['choice', 'updatedAt'])
+            && request.resource.data.choice in ['none', 'mondo', 'usa', 'natura']
+            && request.resource.data.updatedAt == request.time;
+        }
+        function albumCreateOk() {
+          return validAlbumShape() && (
+            (albumId == 'mondo' && mondoCreate())
+            || (albumId == 'usa' && usaCreate())
+            || (albumId == 'natura' && naturaCreate()));
+        }
+        function albumUpdateOk() {
+          return validAlbumShape() && (
+            (albumId == 'mondo' && mondoUpdate())
+            || (albumId == 'usa' && usaUpdate())
+            || (albumId == 'natura' && naturaUpdate()));
+        }
+
+        allow read: if request.auth != null && request.auth.uid == userId;
+        allow create: if request.auth != null && request.auth.uid == userId
+          && ((albumId == 'state' && validState()) || (albumId == 'avatar' && validAvatar()) || albumCreateOk());
+        allow update: if request.auth != null && request.auth.uid == userId
+          && ((albumId == 'state' && validState() && request.resource.data.lastDay != resource.data.lastDay) || (albumId == 'avatar' && validAvatar()) || albumUpdateOk());
         allow delete: if request.auth != null && request.auth.uid == userId;
       }
 

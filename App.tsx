@@ -51,11 +51,15 @@ import { claimDailyReward, type DailyRewardResult } from './src/services/dailyRe
 import DailyRewardModal from './src/components/DailyRewardModal';
 import { prepareGeoData } from './src/services/geoData';
 import { prepareSeenItems } from './src/services/seenItems';
+import CardModal from './src/components/kk/CardModal';
+import CollectionsScreen from './src/screens/CollectionsScreen';
+import { claimDailyCard, type CardDrop } from './src/services/collections';
+import { collectionsCopy } from './src/i18n/collectionsCopy';
 import MissionRewardModal, { type MissionReward } from './src/components/kk/MissionRewardModal';
 
 const LANGUAGE_KEY = '@kit-and-kick/language';
 
-type Screen = 'splash' | 'gate' | 'home' | 'challenges' | 'play' | 'cityQuiz' | 'monumentQuiz' | 'regionQuiz' | 'settings' | 'profile' | 'matchHistory' | 'statistics' | 'leaderboard' | 'tournament' | 'duels';
+type Screen = 'splash' | 'gate' | 'home' | 'challenges' | 'play' | 'cityQuiz' | 'monumentQuiz' | 'regionQuiz' | 'settings' | 'profile' | 'matchHistory' | 'statistics' | 'leaderboard' | 'tournament' | 'duels' | 'collections';
 
 export default function App() {
   return (
@@ -79,6 +83,7 @@ function AppContent() {
   const [authReady, setAuthReady] = useState(false);
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
   const [dailyReward, setDailyReward] = useState<DailyRewardResult | null>(null);
+  const [cardDrop, setCardDrop] = useState<CardDrop | null>(null);
   const [dailyClaimAttemptedUid, setDailyClaimAttemptedUid] = useState<string | null>(null);
   const [globalRank, setGlobalRank] = useState<number | null>(null);
   const [nationalRank, setNationalRank] = useState<number | null>(null);
@@ -143,6 +148,7 @@ function AppContent() {
       }
 
       if (screen === 'leaderboard') { setScreen(leaderboardFrom); return true; }
+      if (screen === 'collections') { setScreen('profile'); return true; }
       if (screen === 'tournament' || screen === 'duels') { setScreen('challenges'); return true; }
       if (screen === 'challenges' || screen === 'play') { setScreen('home'); return true; }
 
@@ -216,6 +222,7 @@ function AppContent() {
   useEffect(() => {
     if (!authUser) {
       setDailyReward(null);
+      setCardDrop(null);
       setDailyClaimAttemptedUid(null);
       return;
     }
@@ -224,7 +231,9 @@ function AppContent() {
     setDailyClaimAttemptedUid(authUser.uid);
     void claimDailyReward()
       .then((reward) => { if (reward) setDailyReward(reward); })
-      .catch((error) => console.warn('Unable to claim daily reward:', error));
+      .then(() => claimDailyCard(authUser.uid))
+      .then((drop) => { if (drop) setCardDrop(drop); })
+      .catch((error) => console.warn('Unable to claim daily reward or card:', error));
   }, [authUser?.uid, userProfile, dailyClaimAttemptedUid]);
 
   useEffect(() => {
@@ -399,7 +408,10 @@ function AppContent() {
     return <MatchHistoryScreen locale={activeLocale} authUser={authUser} onBack={() => setScreen('profile')} />;
   }
   if (screen === 'profile') {
-    return <ProfileScreen locale={activeLocale} authUser={authUser} userProfile={userProfile} onBack={() => setScreen('home')} onTabPress={goTab} onViewAllHistory={() => setScreen('matchHistory')} onViewStatistics={() => setScreen('statistics')} rank={globalRank} nationalRank={nationalRank} pointsGlobalRank={globalPointsRank} pointsNationalRank={nationalPointsRank} onOpenLeaderboard={openLeaderboard} onSignOut={() => { void signOut(auth).catch((error) => console.warn('Unable to sign out:', error)); }} />;
+    return <ProfileScreen locale={activeLocale} authUser={authUser} userProfile={userProfile} onBack={() => setScreen('home')} onTabPress={goTab} onViewAllHistory={() => setScreen('matchHistory')} onViewStatistics={() => setScreen('statistics')} onViewCollections={() => setScreen('collections')} rank={globalRank} nationalRank={nationalRank} pointsGlobalRank={globalPointsRank} pointsNationalRank={nationalPointsRank} onOpenLeaderboard={openLeaderboard} onSignOut={() => { void signOut(auth).catch((error) => console.warn('Unable to sign out:', error)); }} />;
+  }
+  if (screen === 'collections') {
+    return <CollectionsScreen locale={activeLocale} uid={authUser.uid} onBack={() => setScreen('profile')} onTabPress={goTab} />;
   }
   if (screen === 'statistics') {
     return <StatisticsScreen locale={activeLocale} authUser={authUser} onBack={() => setScreen('profile')} />;
@@ -427,6 +439,18 @@ function AppContent() {
     <>
       <HomeScreen locale={activeLocale} xp={userProfile?.xp ?? null} level={userProfile?.level ?? null} hints={hints} dailyChallenge={dailyChallenge} dailyDone={dailyDone} onPlayDaily={startDaily} onOpenSettings={() => setScreen('settings')} onTabPress={goTab} />
       {dailyReward ? <DailyRewardModal reward={dailyReward} locale={activeLocale} onClose={() => setDailyReward(null)} /> : null}
+      {!dailyReward && cardDrop ? (() => {
+        const c = collectionsCopy(activeLocale);
+        const prize = cardDrop.prize;
+        const prizeLine = prize ? [
+          prize.fiftyFifty > 0 ? `+${prize.fiftyFifty} ${c.hint50}` : '',
+          prize.revealAnswer > 0 ? `+${prize.revealAnswer} ${c.hintAnswer}` : '',
+          prize.xp > 0 ? `+${prize.xp} XP` : '',
+        ].filter(Boolean).join('  ·  ') : '';
+        const title = prize ? (prize.kind === 'complete' ? c.prizeFull : c.prizeHalf) : cardDrop.duplicate ? `${c.duplicate} +${cardDrop.xpAwarded} XP` : c.newCard;
+        const subtitle = `${c.albums[cardDrop.album.id]} ${cardDrop.owned}/${cardDrop.album.cards.length}`;
+        return <CardModal card={cardDrop.card} locale={activeLocale} title={title} subtitle={prizeLine ? `${subtitle}\n${prizeLine}` : subtitle} closeLabel={c.close} onClose={() => setCardDrop(null)} />;
+      })() : null}
     </>
   );
   };
