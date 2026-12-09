@@ -1,16 +1,16 @@
 {
   "expo": {
-    "name": "GeoQuiz",
-    "slug": "geoquiz",
-    "scheme": "geoquiz",
+    "name": "TerraHound",
+    "slug": "terrahound",
+    "scheme": "terrahound",
     "version": "1.0.1",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "icon": "./assets/brand/icon.png",
     "splash": {
       "image": "./assets/brand/splash.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#0B1830"
+      "resizeMode": "cover",
+      "backgroundColor": "#082882"
     },
     "ios": {
       "supportsTablet": false,
@@ -23,8 +23,8 @@
     "android": {
       "package": "com.geoquiz.app",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/brand/icon.png",
-        "backgroundColor": "#0B1830"
+        "foregroundImage": "./assets/brand/adaptive-icon.png",
+        "backgroundColor": "#023A87"
       }
     },
     "plugins": [

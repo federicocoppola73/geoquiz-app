@@ -1,4 +1,4 @@
-# GeoQuiz — App
+# TerraHound — App
 
 Quiz di geografia a indizi per iPhone e Android (React Native, Expo, TypeScript), con la stessa grafica e lo stesso motore di Kit & Kick.
 

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
+  Image,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -171,7 +172,7 @@ export default function AuthScreen({ locale, onAuthenticated }: Props) {
           </View>
 
           <View style={styles.hero}>
-            <View style={styles.ballMark}><Text style={styles.ball}>⚽</Text></View>
+            <Image source={require('../../assets/brand/logo.png')} style={styles.logoMark} />
             <Text style={styles.eyebrow}>{copy.eyebrow}</Text>
             <Text style={styles.title}>{copy.title}</Text>
             <Text style={styles.subtitle}>{copy.subtitle}</Text>
@@ -284,7 +285,7 @@ export default function AuthScreen({ locale, onAuthenticated }: Props) {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: colors.midnightNavy },
+  safe: { flex: 1, backgroundColor: '#17407F' },
   flex: { flex: 1 },
   content: { flexGrow: 1, paddingHorizontal: 24, paddingTop: (StatusBar.currentHeight ?? 0) + 22, paddingBottom: 46, justifyContent: 'space-between' },
   brandRow: { alignItems: 'center' },
@@ -292,6 +293,7 @@ const styles = StyleSheet.create({
   brandAccent: { color: colors.iceBlue },
   kicker: { color: colors.muted, fontSize: 9, fontWeight: '800', letterSpacing: 2, marginTop: 5 },
   hero: { alignItems: 'center', marginTop: 24, marginBottom: 20 },
+  logoMark: { width: 120, height: 120, borderRadius: 28, marginBottom: 18 },
   ballMark: { width: 66, height: 66, borderRadius: 22, backgroundColor: '#142F4D', borderWidth: 1, borderColor: '#28527A', alignItems: 'center', justifyContent: 'center', marginBottom: 22 },
   ball: { fontSize: 32 },
   eyebrow: { color: colors.gold, fontSize: 10, fontWeight: '900', letterSpacing: 2 },
@@ -305,7 +307,7 @@ const styles = StyleSheet.create({
   outlineButton: { minHeight: 52, borderRadius: 14, borderWidth: 1, borderColor: colors.iceBlue, alignItems: 'center', justifyContent: 'center' },
   outlineText: { color: colors.iceBlue, fontSize: 13, fontWeight: '900', letterSpacing: 0.8 },
   orRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 2 },
-  orLine: { flex: 1, height: 1, backgroundColor: '#294968' },
+  orLine: { flex: 1, height: 1, backgroundColor: '#3B6399' },
   orText: { color: colors.muted, fontSize: 10, fontWeight: '900', letterSpacing: 1.4 },
   googleButton: { minHeight: 52, borderRadius: 14, backgroundColor: '#FFFFFF', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 },
   googleG: { color: '#4285F4', fontSize: 20, fontWeight: '900' },
@@ -318,7 +320,7 @@ const styles = StyleSheet.create({
   backButton: { alignSelf: 'flex-start', paddingVertical: 3, marginBottom: 2 },
   backText: { color: colors.iceBlue, fontSize: 12, fontWeight: '800' },
   fieldLabel: { color: colors.gold, fontSize: 10, fontWeight: '900', letterSpacing: 1, marginTop: 4 },
-  input: { minHeight: 45, borderRadius: 12, borderWidth: 1, borderColor: '#294968', backgroundColor: colors.surface, color: colors.white, paddingHorizontal: 14, fontSize: 14 },
+  input: { minHeight: 45, borderRadius: 12, borderWidth: 1, borderColor: '#3B6399', backgroundColor: '#10305F', color: colors.white, paddingHorizontal: 14, fontSize: 14 },
   formSubmit: { marginTop: 8 },
   switchButton: { alignItems: 'center', paddingVertical: 10 },
   switchText: { color: colors.iceBlue, fontSize: 12, fontWeight: '700' },
