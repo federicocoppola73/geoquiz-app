@@ -32,4 +32,5 @@ export const auth = initializeAuth(app, {
   persistence: getReactNativePersistence(AsyncStorage),
 });
 
-export const db = getFirestore(app);
+// Database opzionale: serve solo per provare l'app dentro un altro progetto Firebase senza toccarne i dati (ID del database nel .env).
+export const db = getFirestore(app, process.env.EXPO_PUBLIC_FIREBASE_DATABASE_ID || '(default)');
