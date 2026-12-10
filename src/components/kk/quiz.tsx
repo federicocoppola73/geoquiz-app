@@ -8,10 +8,10 @@ import { Chevron, KText, ScreenHeaderBack, Star } from './parts';
 import type { SupportedLocale } from '../../i18n/locales';
 import { clearTournamentFeedback, useTournamentFeedback } from '../../services/tournaments';
 
-export type QuizKind = 'city' | 'monument' | 'region';
+export type QuizKind = 'city' | 'monument' | 'region' | 'nature';
 
-const MODE_ART = { city: img.modeCity, monument: img.modeMonument, region: img.modeRegion } as const;
-const MODE_TITLE: Record<QuizKind, string> = { city: 'CITY ID', monument: 'LANDMARK ID', region: 'REGION ID' };
+const MODE_ART = { city: img.modeCity, monument: img.modeMonument, region: img.modeRegion, nature: img.modeNature } as const;
+const MODE_TITLE: Record<QuizKind, string> = { city: 'CITY ID', monument: 'LANDMARK ID', region: 'REGION ID', nature: 'NATURE ID' };
 
 /** Card with the same look as the Home / Sfide cards. */
 export function KCard({ children, style }: { children: React.ReactNode; style?: object }) {

@@ -7,7 +7,7 @@ export type WeeklyStats = Record<MissionMetric, number>;
 
 export const EMPTY_WEEKLY_STATS: WeeklyStats = {
   quizzes: 0, correctAnswers: 0,
-  cityCorrect: 0, monumentCorrect: 0, regionCorrect: 0,
+  cityCorrect: 0, monumentCorrect: 0, regionCorrect: 0, natureCorrect: 0,
   goodRounds: 0, perfectRounds: 0, distinctModes: 0, noHintRounds: 0,
 };
 
@@ -18,7 +18,7 @@ export function startOfWeek(now: Date = new Date()): Date {
 }
 
 const MODE_METRIC: Record<string, MissionMetric> = {
-  city: 'cityCorrect', monument: 'monumentCorrect', region: 'regionCorrect',
+  city: 'cityCorrect', monument: 'monumentCorrect', region: 'regionCorrect', nature: 'natureCorrect',
 };
 
 /**

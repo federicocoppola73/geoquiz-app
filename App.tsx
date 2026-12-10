@@ -59,7 +59,7 @@ import MissionRewardModal, { type MissionReward } from './src/components/kk/Miss
 
 const LANGUAGE_KEY = '@kit-and-kick/language';
 
-type Screen = 'splash' | 'gate' | 'home' | 'challenges' | 'play' | 'cityQuiz' | 'monumentQuiz' | 'regionQuiz' | 'settings' | 'profile' | 'matchHistory' | 'statistics' | 'leaderboard' | 'tournament' | 'duels' | 'collections';
+type Screen = 'splash' | 'gate' | 'home' | 'challenges' | 'play' | 'cityQuiz' | 'monumentQuiz' | 'regionQuiz' | 'natureQuiz' | 'settings' | 'profile' | 'matchHistory' | 'statistics' | 'leaderboard' | 'tournament' | 'duels' | 'collections';
 
 export default function App() {
   return (
@@ -154,7 +154,7 @@ function AppContent() {
       }
 
       // Quiz screens own their exit confirmation and handle this event first.
-      if (screen === 'cityQuiz' || screen === 'monumentQuiz' || screen === 'regionQuiz') {
+      if (screen === 'cityQuiz' || screen === 'monumentQuiz' || screen === 'regionQuiz' || screen === 'natureQuiz') {
         return false;
       }
 
@@ -360,10 +360,10 @@ function AppContent() {
     setDuelRun(null);
     setScreen('duels');
   }, [lastNotification, authUser, screen]);
-  const quizScreens: Record<PlayMode, Screen> = { city: 'cityQuiz', monument: 'monumentQuiz', region: 'regionQuiz' };
+  const quizScreens: Record<PlayMode, Screen> = { city: 'cityQuiz', monument: 'monumentQuiz', region: 'regionQuiz', nature: 'natureQuiz' };
   const startMode = (mode: PlayMode) => { setDailyRun(false); setDuelRun(null); setScreen(quizScreens[mode]); };
   const startDuel = (run: DuelRun) => { setDailyRun(false); setDuelRun(run); setScreen(quizScreens[run.mode]); };
-  const quizScreenNames: Record<string, true> = { cityQuiz: true, monumentQuiz: true, regionQuiz: true };
+  const quizScreenNames: Record<string, true> = { cityQuiz: true, monumentQuiz: true, regionQuiz: true, natureQuiz: true };
   const leaveQuiz = () => { const wasDuel = duelRun !== null; setDailyRun(false); setDuelRun(null); setScreen(wasDuel ? 'duels' : 'home'); };
   const dailyTemplate = pickDailyTemplate(todayKey());
   const dailyDone = (claimedBonusIds ?? []).includes(dailyBonusId(todayKey()));
@@ -430,8 +430,8 @@ function AppContent() {
   if (screen === 'settings') {
     return <SettingsScreen locale={activeLocale} nickname={userProfile?.nickname ?? authUser.displayName ?? 'Player'} authUser={authUser} selectedLocale={locale} onChangeLocale={changeLocale} onBack={() => setScreen('home')} />;
   }
-  if (screen === 'cityQuiz' || screen === 'monumentQuiz' || screen === 'regionQuiz') {
-    const kind = screen === 'cityQuiz' ? 'city' : screen === 'monumentQuiz' ? 'monument' : 'region';
+  if (screen === 'cityQuiz' || screen === 'monumentQuiz' || screen === 'regionQuiz' || screen === 'natureQuiz') {
+    const kind = screen === 'cityQuiz' ? 'city' : screen === 'monumentQuiz' ? 'monument' : screen === 'natureQuiz' ? 'nature' : 'region';
     return <GeoQuizScreen key={kind} kind={kind} locale={activeLocale} daily={dailyRun ? dailyTemplate : null} duel={duelRun} onBack={leaveQuiz} />;
   }
   if (screen === 'duels') {

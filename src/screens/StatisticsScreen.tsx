@@ -13,6 +13,7 @@ const MODES = [
   { id:'city', labels:{it:'CITTÀ',en:'CITIES',es:'CIUDADES',fr:'VILLES',de:'STÄDTE'} },
   { id:'monument', labels:{it:'MONUMENTI',en:'LANDMARKS',es:'MONUMENTOS',fr:'MONUMENTS',de:'DENKMÄLER'} },
   { id:'region', labels:{it:'REGIONI',en:'REGIONS',es:'REGIONES',fr:'RÉGIONS',de:'REGIONEN'} },
+  { id:'nature', labels:{it:'NATURA',en:'NATURE',es:'NATURALEZA',fr:'NATURE',de:'NATUR'} },
 ] as const;
 
 const EMPTY_STATS = (): ModeStats => ({ matches: 0, correctAnswers: 0, totalQuestions: 0 });

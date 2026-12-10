@@ -8,6 +8,7 @@ export const GEO_QUESTION = {
   city: l('Di quale città si tratta?', 'Which city is it?', '¿De qué ciudad se trata?', 'De quelle ville s’agit-il ?', 'Um welche Stadt geht es?'),
   monument: l('Di quale monumento si tratta?', 'Which monument is it?', '¿De qué monumento se trata?', 'De quel monument s’agit-il ?', 'Um welches Bauwerk geht es?'),
   region: l('Di quale regione si tratta?', 'Which region is it?', '¿De qué región se trata?', 'De quelle région s’agit-il ?', 'Um welche Region geht es?'),
+  nature: l('Di quale luogo naturale si tratta?', 'Which natural place is it?', '¿De qué lugar natural se trata?', 'De quel site naturel s’agit-il ?', 'Um welchen Naturort geht es?'),
 } as const;
 
 export const GEO_LOADING = l('Preparo le domande…', 'Preparing the questions…', 'Preparando las preguntas…', 'Préparation des questions…', 'Fragen werden vorbereitet…');
@@ -35,6 +36,27 @@ export const GEO_CLUE = {
   continent: l('Continente', 'Continent', 'Continente', 'Continent', 'Kontinent'),
   kind: l('Tipo', 'Type', 'Tipo', 'Type', 'Art'),
   capital: l('Capoluogo', 'Capital', 'Capital', 'Chef-lieu', 'Hauptort'),
+  prominence: l('Prominenza', 'Prominence', 'Prominencia', 'Proéminence', 'Schartenhöhe'),
+  range: l('Catena montuosa', 'Mountain range', 'Cordillera', 'Chaîne de montagnes', 'Gebirge'),
+  depth: l('Profondità', 'Depth', 'Profundidad', 'Profondeur', 'Tiefe'),
+  outflow: l('Emissario', 'Outflow', 'Emisario', 'Émissaire', 'Abfluss'),
+  basin: l('Bacino', 'Basin', 'Cuenca', 'Bassin', 'Einzugsgebiet'),
+  discharge: l('Portata', 'Discharge', 'Caudal', 'Débit', 'Wassermenge'),
+  source: l('Sorgente', 'Source', 'Fuente', 'Source', 'Quelle'),
+  mouth: l('Foce', 'Mouth', 'Desembocadura', 'Embouchure', 'Mündung'),
+  archipelago: l('Arcipelago', 'Archipelago', 'Archipiélago', 'Archipel', 'Inselgruppe'),
+  river: l('Fiume', 'River', 'Río', 'Cours d’eau', 'Fluss'),
+} as const;
+
+/** Tipo di luogo naturale (indizio "Tipo" della modalità Natura). */
+export const GEO_NATURE_TYPE = {
+  mountain: l('Montagna', 'Mountain', 'Montaña', 'Montagne', 'Berg'),
+  volcano: l('Vulcano', 'Volcano', 'Volcán', 'Volcan', 'Vulkan'),
+  lake: l('Lago', 'Lake', 'Lago', 'Lac', 'See'),
+  river: l('Fiume', 'River', 'Río', 'Fleuve', 'Fluss'),
+  island: l('Isola', 'Island', 'Isla', 'Île', 'Insel'),
+  desert: l('Deserto', 'Desert', 'Desierto', 'Désert', 'Wüste'),
+  waterfall: l('Cascata', 'Waterfall', 'Cascada', 'Cascade', 'Wasserfall'),
 } as const;
 
 export const GEO_CONTINENT: Record<string, L> = {

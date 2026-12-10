@@ -78,6 +78,9 @@ export const DAILY_TEMPLATES: DailyTemplate[] = [
   { id: 'region-7', mode: 'region', condition: { minCorrect: 7 }, rewardXp: DAILY_REWARD_XP.easy },
   { id: 'region-5-nohints', mode: 'region', condition: { minCorrect: 5, noHints: true }, rewardXp: DAILY_REWARD_XP.medium },
   { id: 'region-9', mode: 'region', condition: { minCorrect: 9 }, rewardXp: DAILY_REWARD_XP.hard },
+  { id: 'nature-7', mode: 'nature', condition: { minCorrect: 7 }, rewardXp: DAILY_REWARD_XP.easy },
+  { id: 'nature-5-nohints', mode: 'nature', condition: { minCorrect: 5, noHints: true }, rewardXp: DAILY_REWARD_XP.medium },
+  { id: 'nature-9', mode: 'nature', condition: { minCorrect: 9 }, rewardXp: DAILY_REWARD_XP.hard },
   { id: 'city-points', mode: 'city', condition: { minCorrect: 6, minPoints: 900 }, rewardXp: DAILY_REWARD_XP.medium },
   { id: 'monument-perfect', mode: 'monument', condition: { minCorrect: 10 }, rewardXp: DAILY_REWARD_XP.hard },
 ];
@@ -86,6 +89,7 @@ const DAILY_TITLES: Record<QuizMode, Localized> = {
   city: { it: 'Indovina la città', en: 'Guess the city', es: 'Adivina la ciudad', fr: 'Devine la ville', de: 'Errate die Stadt' },
   monument: { it: 'Riconosci i monumenti', en: 'Spot the landmarks', es: 'Reconoce los monumentos', fr: 'Reconnais les monuments', de: 'Erkenne die Bauwerke' },
   region: { it: 'Indovina la regione', en: 'Guess the region', es: 'Adivina la región', fr: 'Devine la région', de: 'Errate die Region' },
+  nature: { it: 'Indovina il luogo naturale', en: 'Guess the natural place', es: 'Adivina el lugar natural', fr: 'Devine le site naturel', de: 'Errate den Naturort' },
 };
 
 function hash(text: string): number {
@@ -137,6 +141,7 @@ const WEEKLY_GROUPS: WeeklyTemplate[][] = [
     { metric: 'cityCorrect', target: 15, rewardXp: 30, mode: 'city' },
     { metric: 'monumentCorrect', target: 12, rewardXp: 30, mode: 'monument' },
     { metric: 'regionCorrect', target: 12, rewardXp: 30, mode: 'region' },
+    { metric: 'natureCorrect', target: 12, rewardXp: 30, mode: 'nature' },
   ],
   [ // skill
     { metric: 'goodRounds', target: 3, rewardXp: 40 },
@@ -166,6 +171,10 @@ const METRIC_INFO: Record<MissionMetric, { icon: MissionIcon; title: Localized; 
   regionCorrect: {
     icon: 'fire', title: { it: 'Esploratore', en: 'Explorer', es: 'Explorador', fr: 'Explorateur', de: 'Entdecker' },
     text: (l, n) => ({ it: `Riconosci ${n} regioni`, en: `Spot ${n} regions`, es: `Reconoce ${n} regiones`, fr: `Reconnais ${n} régions`, de: `Erkenne ${n} Regionen` })[l],
+  },
+  natureCorrect: {
+    icon: 'scout', title: { it: 'Occhio da esploratore', en: 'Nature Scout', es: 'Ojo de explorador', fr: 'Œil d’explorateur', de: 'Natur-Entdecker' },
+    text: (l, n) => ({ it: `Riconosci ${n} luoghi naturali`, en: `Spot ${n} natural places`, es: `Reconoce ${n} lugares naturales`, fr: `Reconnais ${n} sites naturels`, de: `Erkenne ${n} Naturorte` })[l],
   },
   goodRounds: {
     icon: 'trophy', title: { it: 'Round solidi', en: 'Solid Rounds', es: 'Rondas sólidas', fr: 'Manches solides', de: 'Starke Runden' },

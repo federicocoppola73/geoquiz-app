@@ -60,6 +60,7 @@ const MODE_LABELS: Record<string, Record<SupportedLocale, string>> = {
   city:{it:'Città ID',en:'City ID',es:'Ciudad ID',fr:'Ville ID',de:'Stadt-ID'},
   monument:{it:'Monumento ID',en:'Landmark ID',es:'Monumento ID',fr:'Monument ID',de:'Denkmal-ID'},
   region:{it:'Regione ID',en:'Region ID',es:'Región ID',fr:'Région ID',de:'Regionen-ID'},
+  nature:{it:'Natura ID',en:'Nature ID',es:'Naturaleza ID',fr:'Nature ID',de:'Natur-ID'},
 };
 
 export default function ProfileScreen({ locale, authUser, userProfile, onBack, onTabPress, onSignOut, onViewAllHistory, onViewStatistics, onViewCollections, rank, nationalRank, pointsGlobalRank, pointsNationalRank, onOpenLeaderboard }: Props) {
@@ -295,7 +296,7 @@ export default function ProfileScreen({ locale, authUser, userProfile, onBack, o
   const Row = ({ children }: { children: React.ReactNode }) => <View style={{ flexDirection: 'row', marginHorizontal: s(15), columnGap: s(8), marginBottom: s(8) }}>{children}</View>;
   const fieldLabel = { fontFamily: fonts.heavy, fontSize: s(13), letterSpacing: 0.8, color: '#8FB0D6', marginTop: s(10), marginBottom: s(4), textTransform: 'uppercase' as const };
   const inputStyle = { height: s(44), borderRadius: s(14), borderWidth: 1, borderColor: 'rgba(96,150,215,0.45)', backgroundColor: 'rgba(4,28,60,0.8)', paddingHorizontal: s(14), color: kk.white, fontFamily: fonts.semi, fontSize: s(16) };
-  const modeArt = (mode: string) => (mode === 'city' ? img.modeCity : mode === 'monument' ? img.modeMonument : img.modeRegion);
+  const modeArt = (mode: string) => (mode === 'city' ? img.modeCity : mode === 'monument' ? img.modeMonument : mode === 'nature' ? img.modeNature : img.modeRegion);
   const errorStyle = { fontFamily: fonts.bold, fontSize: s(14), color: '#FF6A5F', marginTop: s(8) };
   const hintStyle = { fontFamily: fonts.semi, fontSize: s(13), lineHeight: s(17), color: '#8FB0D6', marginTop: s(6) };
 

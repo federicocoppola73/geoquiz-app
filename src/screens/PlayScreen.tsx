@@ -25,6 +25,7 @@ const modes: { mode: PlayMode; lines: [string, string]; art: number; border: str
   { mode: 'city', lines: ['CITY', 'ID'], art: img.modeCity, border: 'rgba(255,170,70,0.9)', ratio: 1.03 },
   { mode: 'monument', lines: ['LANDMARK', 'ID'], art: img.modeMonument, border: 'rgba(205,150,255,0.9)', ratio: 1.03 },
   { mode: 'region', lines: ['REGION', 'ID'], art: img.modeRegion, border: 'rgba(120,235,150,0.9)', ratio: 1.03 },
+  { mode: 'nature', lines: ['NATURE', 'ID'], art: img.modeNature, border: 'rgba(90,215,235,0.9)', ratio: 1.03 },
 ];
 
 export default function PlayScreen({ locale, hints, onStartMode, onBack, onTabPress }: Props) {
