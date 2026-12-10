@@ -12,3 +12,7 @@ yarn-debug.log*
 *.p8
 *.p12
 *.mobileprovision
+
+# Copie manuali dei file env (possono contenere chiavi)
+*Copia*
+*copia*
