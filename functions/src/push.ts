@@ -9,7 +9,7 @@ export const REMINDER_WINDOW_MS = 3 * 3600 * 1000;
 
 export const asLocale = (value: unknown): PushLocale => (PUSH_LOCALES as string[]).includes(value as string) ? (value as PushLocale) : 'en';
 
-const TITLE: Record<PushLocale, string> = { it: 'Kit & Kick · Duelli', en: 'Kit & Kick · Duels', es: 'Kit & Kick · Duelos', fr: 'Kit & Kick · Duels', de: 'Kit & Kick · Duelle' };
+const TITLE: Record<PushLocale, string> = { it: 'TerraHound · Duelli', en: 'TerraHound · Duels', es: 'TerraHound · Duelos', fr: 'TerraHound · Duels', de: 'TerraHound · Duelle' };
 
 export function receivedText(locale: PushLocale, challenger: string): PushText {
   const body = {

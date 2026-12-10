@@ -66,7 +66,7 @@ export default function DailyRewardModal({ reward, locale, onClose }: { reward: 
           <Animated.View style={{ opacity: summaryOpacity, flexShrink: 1 }}>
             <ScrollView style={styles.scrollArea} showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>
               <View style={styles.header}>
-                <Text style={styles.eyebrow}>KIT & KICK</Text>
+                <Text style={styles.eyebrow}>TERRAHOUND</Text>
                 <Text style={styles.title}>{t.title}</Text>
                 <Text style={styles.subtitle}>{t.subtitle}</Text>
               </View>
@@ -113,7 +113,7 @@ export default function DailyRewardModal({ reward, locale, onClose }: { reward: 
               ))}
             </View>
             <Animated.View style={[styles.celebrationMessage, { opacity: celebrationProgress.interpolate({ inputRange: [0, 0.1, 0.9, 1], outputRange: [0, 1, 1, 0] }) }]}>
-              <Text style={styles.celebrationKicker}>KIT & KICK</Text>
+              <Text style={styles.celebrationKicker}>TERRAHOUND</Text>
               <Text style={styles.celebrationTitle}>{reward.xpAwarded > 0 ? `+${reward.xpAwarded} ${t.xp}` : 'PREMIO SBLOCCATO!'}</Text>
               {reward.hintKind && <Text style={styles.celebrationReward}>{reward.hintKind === 'fiftyFifty' ? `+1 ${t.hint50}` : `+1 ${t.hintAnswer}`}</Text>}
               <Text style={styles.celebrationSubtitle}>✦  {t.title}  ✦</Text>

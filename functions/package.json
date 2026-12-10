@@ -1,5 +1,5 @@
 {
-  "name": "kitkick-functions",
+  "name": "terrahound-functions",
   "private": true,
   "main": "lib/index.js",
   "engines": { "node": "22" },

@@ -20,11 +20,11 @@ const EMPTY_STATS = (): ModeStats => ({ matches: 0, correctAnswers: 0, totalQues
 
 export default function StatisticsScreen({ locale, authUser, onBack }: Props) {
   const labels = ({
-    it:{back:'INDIETRO',title:'DETTAGLIO STATISTICHE',subtitle:'Le tue prestazioni, modalità per modalità.',matches:'PARTITE',correct:'RISPOSTE CORRETTE',accuracy:'PRECISIONE',loading:'Caricamento statistiche…',error:'Impossibile caricare le statistiche. Riprova più tardi.',empty:'Completa una partita per iniziare a vedere le tue statistiche.',footer:'CONOSCI IL GIOCO. DOMINA IL GIOCO.'},
-    en:{back:'BACK',title:'STATISTICS DETAILS',subtitle:'Your performance, broken down by game mode.',matches:'MATCHES',correct:'CORRECT ANSWERS',accuracy:'ACCURACY',loading:'Loading statistics…',error:'Unable to load statistics. Please try again later.',empty:'Complete a match to start seeing your statistics.',footer:'KNOW THE GAME. OWN THE GAME.'},
-    es:{back:'VOLVER',title:'DETALLE DE ESTADÍSTICAS',subtitle:'Tu rendimiento desglosado por modo de juego.',matches:'PARTIDAS',correct:'RESPUESTAS CORRECTAS',accuracy:'PRECISIÓN',loading:'Cargando estadísticas…',error:'No se pudieron cargar las estadísticas. Inténtalo más tarde.',empty:'Completa una partida para empezar a ver tus estadísticas.',footer:'CONOCE EL JUEGO. DOMINA EL JUEGO.'},
-    fr:{back:'RETOUR',title:'DÉTAIL DES STATISTIQUES',subtitle:'Vos performances, mode de jeu par mode de jeu.',matches:'MATCHS',correct:'BONNES RÉPONSES',accuracy:'PRÉCISION',loading:'Chargement des statistiques…',error:'Impossible de charger les statistiques. Réessayez plus tard.',empty:'Terminez un match pour commencer à consulter vos statistiques.',footer:'CONNAISSEZ LE JEU. DOMINEZ LE JEU.'},
-    de:{back:'ZURÜCK',title:'STATISTIKEN IM DETAIL',subtitle:'Deine Leistung nach Spielmodus aufgeschlüsselt.',matches:'SPIELE',correct:'RICHTIGE ANTWORTEN',accuracy:'TREFFERQUOTE',loading:'Statistiken werden geladen…',error:'Statistiken konnten nicht geladen werden. Bitte später erneut versuchen.',empty:'Schließe ein Spiel ab, um deine Statistiken zu sehen.',footer:'KENNE DAS SPIEL. BEHERRSCHE DAS SPIEL.'}
+    it:{back:'INDIETRO',title:'DETTAGLIO STATISTICHE',subtitle:'Le tue prestazioni, modalità per modalità.',matches:'PARTITE',correct:'RISPOSTE CORRETTE',accuracy:'PRECISIONE',loading:'Caricamento statistiche…',error:'Impossibile caricare le statistiche. Riprova più tardi.',empty:'Completa una partita per iniziare a vedere le tue statistiche.',footer:'SEGUI GLI INDIZI. SCOPRI IL MONDO.'},
+    en:{back:'BACK',title:'STATISTICS DETAILS',subtitle:'Your performance, broken down by game mode.',matches:'MATCHES',correct:'CORRECT ANSWERS',accuracy:'ACCURACY',loading:'Loading statistics…',error:'Unable to load statistics. Please try again later.',empty:'Complete a match to start seeing your statistics.',footer:'FOLLOW THE CLUES. EXPLORE THE WORLD.'},
+    es:{back:'VOLVER',title:'DETALLE DE ESTADÍSTICAS',subtitle:'Tu rendimiento desglosado por modo de juego.',matches:'PARTIDAS',correct:'RESPUESTAS CORRECTAS',accuracy:'PRECISIÓN',loading:'Cargando estadísticas…',error:'No se pudieron cargar las estadísticas. Inténtalo más tarde.',empty:'Completa una partida para empezar a ver tus estadísticas.',footer:'SIGUE LAS PISTAS. EXPLORA EL MUNDO.'},
+    fr:{back:'RETOUR',title:'DÉTAIL DES STATISTIQUES',subtitle:'Vos performances, mode de jeu par mode de jeu.',matches:'MATCHS',correct:'BONNES RÉPONSES',accuracy:'PRÉCISION',loading:'Chargement des statistiques…',error:'Impossible de charger les statistiques. Réessayez plus tard.',empty:'Terminez un match pour commencer à consulter vos statistiques.',footer:'SUIVEZ LES INDICES. EXPLOREZ LE MONDE.'},
+    de:{back:'ZURÜCK',title:'STATISTIKEN IM DETAIL',subtitle:'Deine Leistung nach Spielmodus aufgeschlüsselt.',matches:'SPIELE',correct:'RICHTIGE ANTWORTEN',accuracy:'TREFFERQUOTE',loading:'Statistiken werden geladen…',error:'Statistiken konnten nicht geladen werden. Bitte später erneut versuchen.',empty:'Schließe ein Spiel ab, um deine Statistiken zu sehen.',footer:'FOLGE DEN HINWEISEN. ENTDECKE DIE WELT.'}
   } as const)[locale];
   const [stats, setStats] = useState<Record<string, ModeStats>>({});
   const [loading, setLoading] = useState(true);
@@ -68,7 +68,7 @@ export default function StatisticsScreen({ locale, authUser, onBack }: Props) {
         <Pressable onPress={onBack} style={styles.back}>
           <Text style={styles.backText}>‹  {labels.back}</Text>
         </Pressable>
-        <Text style={styles.eyebrow}>KIT & KICK</Text>
+        <Text style={styles.eyebrow}>TERRAHOUND</Text>
         <Text style={styles.title}>{labels.title}</Text>
         <Text style={styles.subtitle}>{labels.subtitle}</Text>
 

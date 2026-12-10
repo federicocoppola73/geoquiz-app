@@ -1,9 +1,9 @@
 import type { SupportedLocale } from './locales';
 
 const english = {
-  kicker: 'FOOTBALL QUIZ & GAMING',
+  kicker: 'GEOGRAPHY QUIZ & GAMING',
   overline: 'THE GAME STARTS NOW',
-  headline: 'HOW WELL DO YOU\nKNOW FOOTBALL?',
+  headline: 'HOW WELL DO YOU\nKNOW THE WORLD?',
   subhead: 'Prove your knowledge. Climb the ranks. Own the game.',
   rookie: 'ROOKIE',
   totalXp: 'TOTAL XP',
@@ -26,8 +26,8 @@ const english = {
   daily: 'DAILY',
   dailyChallenge: 'DAILY CHALLENGE',
   dailyText: 'One new challenge. Every day. Can you keep your streak?',
-  slogan: 'KNOW THE GAME. OWN THE GAME.',
-  preview: 'KIT & KICK  •  PREVIEW 0.2.1',
+  slogan: 'FOLLOW THE CLUES. EXPLORE THE WORLD.',
+  preview: 'TERRAHOUND  •  PREVIEW 0.2.1',
   backHome: 'BACK TO HOME',
   demoLabel: 'DEMO ROUND',
   playerIdRound: 'PLAYER ID • 10 QUESTIONS',
@@ -100,9 +100,9 @@ const english = {
 type Translation = { [Key in keyof typeof english]: string };
 
 const italian: Translation = {
-  kicker: 'CALCIO • QUIZ & GAMING',
+  kicker: 'GEOGRAFIA • QUIZ & GAMING',
   overline: 'LA PARTITA INIZIA ORA',
-  headline: 'QUANTO NE SAI\nDI CALCIO?',
+  headline: 'QUANTO NE SAI\nDEL MONDO?',
   subhead: 'Dimostra quanto ne sai. Scala la classifica. Domina il gioco.',
   rookie: 'ESORDIENTE',
   totalXp: 'XP TOTALI',
@@ -125,8 +125,8 @@ const italian: Translation = {
   daily: 'OGGI',
   dailyChallenge: 'SFIDA QUOTIDIANA',
   dailyText: 'Una nuova sfida ogni giorno. Riesci a mantenere la serie?',
-  slogan: 'CONOSCI IL GIOCO. DOMINA IL GIOCO.',
-  preview: 'KIT & KICK  •  ANTEPRIMA 0.2.1',
+  slogan: 'SEGUI GLI INDIZI. SCOPRI IL MONDO.',
+  preview: 'TERRAHOUND  •  ANTEPRIMA 0.2.1',
   backHome: 'TORNA ALLA HOME',
   demoLabel: 'ROUND DIMOSTRATIVO',
   playerIdRound: 'INDOVINA IL GIOCATORE • 10 DOMANDE',
@@ -197,8 +197,8 @@ const italian: Translation = {
 };
 
 const spanish: Translation = {
-  kicker: 'FÚTBOL • QUIZ Y JUEGOS', overline: 'EL JUEGO EMPIEZA AHORA',
-  headline: '¿CUÁNTO SABES\nDE FÚTBOL?', subhead: 'Demuestra tus conocimientos. Sube en la clasificación. Domina el juego.',
+  kicker: 'GEOGRAFÍA • QUIZ Y JUEGOS', overline: 'EL JUEGO EMPIEZA AHORA',
+  headline: '¿CUÁNTO SABES\nDEL MUNDO?', subhead: 'Demuestra tus conocimientos. Sube en la clasificación. Domina el juego.',
   rookie: 'NOVATO', totalXp: 'XP TOTALES', globalRank: 'CLASIFICACIÓN GLOBAL',
   chooseChallenge: 'ELIGE TU DESAFÍO', gameModes: '4 MODOS DE JUEGO',
   playerTitle: 'IDENTIFICA AL JUGADOR', playerDetail: 'Adivina el jugador a partir de pistas progresivas',
@@ -209,7 +209,7 @@ const spanish: Translation = {
   clubKnowledge: 'CONOCIMIENTO DE CLUBES', stadiumKnowledge: 'CONOCIMIENTO DE ESTADIOS',
   playMode: 'JUGAR', daily: 'DIARIO', dailyChallenge: 'DESAFÍO DIARIO',
   dailyText: 'Un nuevo desafío cada día. ¿Puedes mantener tu racha?',
-  slogan: 'CONOCE EL JUEGO. DOMINA EL JUEGO.', preview: 'KIT & KICK • VISTA PREVIA 0.2.1',
+  slogan: 'SIGUE LAS PISTAS. EXPLORA EL MUNDO.', preview: 'TERRAHOUND • VISTA PREVIA 0.2.1',
   backHome: 'VOLVER AL INICIO', demoLabel: 'RONDA DE PRÁCTICA',
   playerIdRound: 'IDENTIFICA AL JUGADOR • 10 PREGUNTAS', playerClueCounter: 'PISTA',
   playerClueNationality: 'NACIONALIDAD', playerClueBirthplace: 'LUGAR DE NACIMIENTO',
@@ -246,8 +246,8 @@ const spanish: Translation = {
 };
 
 const french: Translation = {
-  kicker: 'FOOTBALL • QUIZ & JEUX', overline: 'LE JEU COMMENCE MAINTENANT',
-  headline: 'CONNAISSEZ-VOUS\nBIEN LE FOOTBALL ?', subhead: 'Prouvez vos connaissances. Grimpez au classement. Dominez le jeu.',
+  kicker: 'GÉOGRAPHIE • QUIZ & JEUX', overline: 'LE JEU COMMENCE MAINTENANT',
+  headline: 'CONNAISSEZ-VOUS\nBIEN LE MONDE ?', subhead: 'Prouvez vos connaissances. Grimpez au classement. Dominez le jeu.',
   rookie: 'DÉBUTANT', totalXp: 'XP TOTAUX', globalRank: 'CLASSEMENT MONDIAL',
   chooseChallenge: 'CHOISISSEZ VOTRE DÉFI', gameModes: '4 MODES DE JEU',
   playerTitle: 'IDENTIFIER LE JOUEUR', playerDetail: 'Trouvez le joueur grâce à des indices progressifs',
@@ -258,7 +258,7 @@ const french: Translation = {
   clubKnowledge: 'CONNAISSANCE DES CLUBS', stadiumKnowledge: 'CONNAISSANCE DES STADES',
   playMode: 'JOUER', daily: 'QUOTIDIEN', dailyChallenge: 'DÉFI QUOTIDIEN',
   dailyText: 'Un nouveau défi chaque jour. Saurez-vous garder votre série ?',
-  slogan: 'CONNAISSEZ LE JEU. DOMINEZ LE JEU.', preview: 'KIT & KICK • APERÇU 0.2.1',
+  slogan: 'SUIVEZ LES INDICES. EXPLOREZ LE MONDE.', preview: 'TERRAHOUND • APERÇU 0.2.1',
   backHome: 'RETOUR À L’ACCUEIL', demoLabel: 'MANCHE D’ESSAI',
   playerIdRound: 'IDENTIFIER LE JOUEUR • 10 QUESTIONS', playerClueCounter: 'INDICE',
   playerClueNationality: 'NATIONALITÉ', playerClueBirthplace: 'LIEU DE NAISSANCE',
@@ -295,8 +295,8 @@ const french: Translation = {
 };
 
 const german: Translation = {
-  kicker: 'FUSSBALL • QUIZ & GAMING', overline: 'DAS SPIEL BEGINNT JETZT',
-  headline: 'WIE GUT KENNST DU\nFUSSBALL?', subhead: 'Zeig dein Wissen. Steig in der Rangliste auf. Beherrsche das Spiel.',
+  kicker: 'GEOGRAFIE • QUIZ & GAMING', overline: 'DAS SPIEL BEGINNT JETZT',
+  headline: 'WIE GUT KENNST DU\nDIE WELT?', subhead: 'Zeig dein Wissen. Steig in der Rangliste auf. Beherrsche das Spiel.',
   rookie: 'NEULING', totalXp: 'GESAMTE XP', globalRank: 'WELTRANGLISTE',
   chooseChallenge: 'WÄHLE DEINE HERAUSFORDERUNG', gameModes: '4 SPIELMODI',
   playerTitle: 'SPIELER ERKENNEN', playerDetail: 'Erkenne den Spieler anhand aufeinanderfolgender Hinweise',
@@ -307,7 +307,7 @@ const german: Translation = {
   clubKnowledge: 'VEREINSWISSEN', stadiumKnowledge: 'STADIONWISSEN',
   playMode: 'SPIELEN', daily: 'TÄGLICH', dailyChallenge: 'TÄGLICHE CHALLENGE',
   dailyText: 'Jeden Tag eine neue Challenge. Schaffst du deine Serie?',
-  slogan: 'KENNE DAS SPIEL. BEHERRSCHE DAS SPIEL.', preview: 'KIT & KICK • VORSCHAU 0.2.1',
+  slogan: 'FOLGE DEN HINWEISEN. ENTDECKE DIE WELT.', preview: 'TERRAHOUND • VORSCHAU 0.2.1',
   backHome: 'ZURÜCK ZUM START', demoLabel: 'PROBERUNDE',
   playerIdRound: 'SPIELER ERKENNEN • 10 FRAGEN', playerClueCounter: 'HINWEIS',
   playerClueNationality: 'NATIONALITÄT', playerClueBirthplace: 'GEBURTSORT',

@@ -78,7 +78,7 @@ export default function LeaderboardScreen({ locale, uid, xp, points, countryCode
     <StatusBar barStyle="light-content" />
     <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}>
       <Pressable onPress={onBack} style={styles.back}><Text style={styles.backText}>‹  {copy.back}</Text></Pressable>
-      <Text style={styles.eyebrow}>KIT & KICK</Text>
+      <Text style={styles.eyebrow}>TERRAHOUND</Text>
       <Text style={styles.title}>{title}</Text>
       <Text style={styles.subtitle}>{subtitle}</Text>
       <View style={styles.tabs}>

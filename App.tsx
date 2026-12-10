@@ -57,7 +57,7 @@ import { claimDailyCard, type CardDrop } from './src/services/collections';
 import { collectionsCopy } from './src/i18n/collectionsCopy';
 import MissionRewardModal, { type MissionReward } from './src/components/kk/MissionRewardModal';
 
-const LANGUAGE_KEY = '@kit-and-kick/language';
+const LANGUAGE_KEY = '@terrahound/language';
 
 type Screen = 'splash' | 'gate' | 'home' | 'challenges' | 'play' | 'cityQuiz' | 'monumentQuiz' | 'regionQuiz' | 'natureQuiz' | 'settings' | 'profile' | 'matchHistory' | 'statistics' | 'leaderboard' | 'tournament' | 'duels' | 'collections';
 

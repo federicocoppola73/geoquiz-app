@@ -34,7 +34,7 @@ export default function SettingsScreen({ locale, nickname, authUser, selectedLoc
       <StatusBar barStyle="light-content" />
       <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
         <Pressable onPress={onBack} style={styles.back}><Text style={styles.backText}>‹  {t.settingsBack}</Text></Pressable>
-        <Text style={styles.eyebrow}>KIT & KICK</Text>
+        <Text style={styles.eyebrow}>TERRAHOUND</Text>
         <Text style={styles.title}>{t.settingsTitle}</Text>
 
         <Text style={styles.section}>{t.languageSection}</Text>

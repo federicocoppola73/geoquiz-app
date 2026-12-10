@@ -40,7 +40,7 @@ export default function QuizCountdown({ locale, onComplete }: Props) {
     <View style={styles.overlay}>
       <Text style={styles.ready}>{copy[locale].ready}</Text>
       <Text style={[styles.count, count === 'go' && styles.go]} numberOfLines={1} adjustsFontSizeToFit>{count === 'go' ? copy[locale].go : count}</Text>
-      <Text style={styles.caption}>KIT & KICK</Text>
+      <Text style={styles.caption}>TERRAHOUND</Text>
     </View>
   );
 }
