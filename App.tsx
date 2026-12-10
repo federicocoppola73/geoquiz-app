@@ -107,7 +107,7 @@ function AppContent() {
   }, []);
 
   useEffect(() => {
-    // Prima apertura: splash piu' lunga (4,5 s); dalle volte successive 2 s.
+    // Prima apertura: splash di 2,5 s; dalle volte successive 1,2 s.
     let splashTimer: ReturnType<typeof setTimeout> | undefined;
     let cancelled = false;
     (async () => {
@@ -119,7 +119,7 @@ function AppContent() {
       if (cancelled) return;
       splashTimer = setTimeout(() => {
         setScreen(auth.currentUser ? 'home' : 'gate');
-      }, first ? 4500 : 2000);
+      }, first ? 2500 : 1200);
     })();
     return () => { cancelled = true; if (splashTimer) clearTimeout(splashTimer); };
   }, []);

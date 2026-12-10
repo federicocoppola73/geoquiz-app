@@ -42,6 +42,12 @@
           "defaultChannel": "duels"
         }
       ]
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "ba810f61-31fd-4265-92db-7f2fbfbc5fb4"
+      }
+    },
+    "owner": "fc.developer"
   }
 }
