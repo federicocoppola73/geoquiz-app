@@ -107,10 +107,21 @@ function AppContent() {
   }, []);
 
   useEffect(() => {
-    const splashTimer = setTimeout(() => {
-      setScreen(auth.currentUser ? 'home' : 'gate');
-    }, 5000);
-    return () => clearTimeout(splashTimer);
+    // Prima apertura: splash piu' lunga (4,5 s); dalle volte successive 2 s.
+    let splashTimer: ReturnType<typeof setTimeout> | undefined;
+    let cancelled = false;
+    (async () => {
+      let first = true;
+      try {
+        first = (await AsyncStorage.getItem('@terrahound/splash-seen')) !== '1';
+        if (first) await AsyncStorage.setItem('@terrahound/splash-seen', '1');
+      } catch {}
+      if (cancelled) return;
+      splashTimer = setTimeout(() => {
+        setScreen(auth.currentUser ? 'home' : 'gate');
+      }, first ? 4500 : 2000);
+    })();
+    return () => { cancelled = true; if (splashTimer) clearTimeout(splashTimer); };
   }, []);
 
   useEffect(() => {

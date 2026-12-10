@@ -46,8 +46,8 @@ const natura = make('natura', 'n', [
   ["Ghiacciaio", 'rare', require('../../assets/cards/n05.jpg')],
   ["Fiume", 'common', require('../../assets/cards/n06.jpg')],
   ["Isola", 'rare', require('../../assets/cards/n07.jpg')],
-  ["Foresta pluviale", 'rare', require('../../assets/cards/n08.jpg')],
-  ["Canyon", 'rare', require('../../assets/cards/n09.jpg')],
+  ["Foresta", 'rare', require('../../assets/cards/n08.jpg')],
+  ["Oceano", 'rare', require('../../assets/cards/n09.jpg')],
   ["Cascata", 'legendary', require('../../assets/cards/n10.jpg')],
 ]);
 
