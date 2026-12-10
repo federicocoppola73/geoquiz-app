@@ -328,42 +328,6 @@ service cloud.firestore {
             && request.resource.data.duplicatesInARow >= 0
             && request.resource.data.updatedAt == request.time;
         }
-        function stateChangesToday() {
-          let statePath = /databases/$(database)/documents/users/$(userId)/collections/state;
-          return existsAfter(statePath)
-            && (!exists(statePath) || getAfter(statePath).data.lastDay != get(statePath).data.lastDay);
-        }
-        function validAlbumShape() {
-          return request.resource.data.keys().hasOnly(['counts', 'updatedAt'])
-            && request.resource.data.keys().hasAll(['counts', 'updatedAt'])
-            && request.resource.data.counts is map
-            && request.resource.data.updatedAt == request.time
-            && stateChangesToday();
-        }
-        function mondoKeys() { return request.resource.data.counts.keys().hasOnly(['m01', 'm02', 'm03', 'm04', 'm05', 'm06', 'm07', 'm08', 'm09', 'm10']); }
-        function mondoCreate() { return mondoKeys() && (request.resource.data.counts.get('m01', 0) + request.resource.data.counts.get('m02', 0) + request.resource.data.counts.get('m03', 0) + request.resource.data.counts.get('m04', 0) + request.resource.data.counts.get('m05', 0) + request.resource.data.counts.get('m06', 0) + request.resource.data.counts.get('m07', 0) + request.resource.data.counts.get('m08', 0) + request.resource.data.counts.get('m09', 0) + request.resource.data.counts.get('m10', 0)) == 1; }
-        function mondoUpdate() {
-          return mondoKeys()
-            && request.resource.data.counts.get('m01', 0) >= resource.data.counts.get('m01', 0) && request.resource.data.counts.get('m02', 0) >= resource.data.counts.get('m02', 0) && request.resource.data.counts.get('m03', 0) >= resource.data.counts.get('m03', 0) && request.resource.data.counts.get('m04', 0) >= resource.data.counts.get('m04', 0) && request.resource.data.counts.get('m05', 0) >= resource.data.counts.get('m05', 0) && request.resource.data.counts.get('m06', 0) >= resource.data.counts.get('m06', 0) && request.resource.data.counts.get('m07', 0) >= resource.data.counts.get('m07', 0) && request.resource.data.counts.get('m08', 0) >= resource.data.counts.get('m08', 0) && request.resource.data.counts.get('m09', 0) >= resource.data.counts.get('m09', 0) && request.resource.data.counts.get('m10', 0) >= resource.data.counts.get('m10', 0)
-            && ((request.resource.data.counts.get('m01', 0) - resource.data.counts.get('m01', 0)) + (request.resource.data.counts.get('m02', 0) - resource.data.counts.get('m02', 0)) + (request.resource.data.counts.get('m03', 0) - resource.data.counts.get('m03', 0)) + (request.resource.data.counts.get('m04', 0) - resource.data.counts.get('m04', 0)) + (request.resource.data.counts.get('m05', 0) - resource.data.counts.get('m05', 0)) + (request.resource.data.counts.get('m06', 0) - resource.data.counts.get('m06', 0)) + (request.resource.data.counts.get('m07', 0) - resource.data.counts.get('m07', 0)) + (request.resource.data.counts.get('m08', 0) - resource.data.counts.get('m08', 0)) + (request.resource.data.counts.get('m09', 0) - resource.data.counts.get('m09', 0)) + (request.resource.data.counts.get('m10', 0) - resource.data.counts.get('m10', 0))) == 1;
-        }
-
-        function usaKeys() { return request.resource.data.counts.keys().hasOnly(['u01', 'u02', 'u03', 'u04', 'u05', 'u06', 'u07', 'u08', 'u09', 'u10']); }
-        function usaCreate() { return usaKeys() && (request.resource.data.counts.get('u01', 0) + request.resource.data.counts.get('u02', 0) + request.resource.data.counts.get('u03', 0) + request.resource.data.counts.get('u04', 0) + request.resource.data.counts.get('u05', 0) + request.resource.data.counts.get('u06', 0) + request.resource.data.counts.get('u07', 0) + request.resource.data.counts.get('u08', 0) + request.resource.data.counts.get('u09', 0) + request.resource.data.counts.get('u10', 0)) == 1; }
-        function usaUpdate() {
-          return usaKeys()
-            && request.resource.data.counts.get('u01', 0) >= resource.data.counts.get('u01', 0) && request.resource.data.counts.get('u02', 0) >= resource.data.counts.get('u02', 0) && request.resource.data.counts.get('u03', 0) >= resource.data.counts.get('u03', 0) && request.resource.data.counts.get('u04', 0) >= resource.data.counts.get('u04', 0) && request.resource.data.counts.get('u05', 0) >= resource.data.counts.get('u05', 0) && request.resource.data.counts.get('u06', 0) >= resource.data.counts.get('u06', 0) && request.resource.data.counts.get('u07', 0) >= resource.data.counts.get('u07', 0) && request.resource.data.counts.get('u08', 0) >= resource.data.counts.get('u08', 0) && request.resource.data.counts.get('u09', 0) >= resource.data.counts.get('u09', 0) && request.resource.data.counts.get('u10', 0) >= resource.data.counts.get('u10', 0)
-            && ((request.resource.data.counts.get('u01', 0) - resource.data.counts.get('u01', 0)) + (request.resource.data.counts.get('u02', 0) - resource.data.counts.get('u02', 0)) + (request.resource.data.counts.get('u03', 0) - resource.data.counts.get('u03', 0)) + (request.resource.data.counts.get('u04', 0) - resource.data.counts.get('u04', 0)) + (request.resource.data.counts.get('u05', 0) - resource.data.counts.get('u05', 0)) + (request.resource.data.counts.get('u06', 0) - resource.data.counts.get('u06', 0)) + (request.resource.data.counts.get('u07', 0) - resource.data.counts.get('u07', 0)) + (request.resource.data.counts.get('u08', 0) - resource.data.counts.get('u08', 0)) + (request.resource.data.counts.get('u09', 0) - resource.data.counts.get('u09', 0)) + (request.resource.data.counts.get('u10', 0) - resource.data.counts.get('u10', 0))) == 1;
-        }
-
-        function naturaKeys() { return request.resource.data.counts.keys().hasOnly(['n01', 'n02', 'n03', 'n04', 'n05', 'n06', 'n07', 'n08', 'n09', 'n10']); }
-        function naturaCreate() { return naturaKeys() && (request.resource.data.counts.get('n01', 0) + request.resource.data.counts.get('n02', 0) + request.resource.data.counts.get('n03', 0) + request.resource.data.counts.get('n04', 0) + request.resource.data.counts.get('n05', 0) + request.resource.data.counts.get('n06', 0) + request.resource.data.counts.get('n07', 0) + request.resource.data.counts.get('n08', 0) + request.resource.data.counts.get('n09', 0) + request.resource.data.counts.get('n10', 0)) == 1; }
-        function naturaUpdate() {
-          return naturaKeys()
-            && request.resource.data.counts.get('n01', 0) >= resource.data.counts.get('n01', 0) && request.resource.data.counts.get('n02', 0) >= resource.data.counts.get('n02', 0) && request.resource.data.counts.get('n03', 0) >= resource.data.counts.get('n03', 0) && request.resource.data.counts.get('n04', 0) >= resource.data.counts.get('n04', 0) && request.resource.data.counts.get('n05', 0) >= resource.data.counts.get('n05', 0) && request.resource.data.counts.get('n06', 0) >= resource.data.counts.get('n06', 0) && request.resource.data.counts.get('n07', 0) >= resource.data.counts.get('n07', 0) && request.resource.data.counts.get('n08', 0) >= resource.data.counts.get('n08', 0) && request.resource.data.counts.get('n09', 0) >= resource.data.counts.get('n09', 0) && request.resource.data.counts.get('n10', 0) >= resource.data.counts.get('n10', 0)
-            && ((request.resource.data.counts.get('n01', 0) - resource.data.counts.get('n01', 0)) + (request.resource.data.counts.get('n02', 0) - resource.data.counts.get('n02', 0)) + (request.resource.data.counts.get('n03', 0) - resource.data.counts.get('n03', 0)) + (request.resource.data.counts.get('n04', 0) - resource.data.counts.get('n04', 0)) + (request.resource.data.counts.get('n05', 0) - resource.data.counts.get('n05', 0)) + (request.resource.data.counts.get('n06', 0) - resource.data.counts.get('n06', 0)) + (request.resource.data.counts.get('n07', 0) - resource.data.counts.get('n07', 0)) + (request.resource.data.counts.get('n08', 0) - resource.data.counts.get('n08', 0)) + (request.resource.data.counts.get('n09', 0) - resource.data.counts.get('n09', 0)) + (request.resource.data.counts.get('n10', 0) - resource.data.counts.get('n10', 0))) == 1;
-        }
-
         // Avatar del profilo: solo cosmetico, visibile solo al proprietario.
         function validAvatar() {
           return request.resource.data.keys().hasOnly(['choice', 'updatedAt'])
@@ -371,25 +335,84 @@ service cloud.firestore {
             && request.resource.data.choice in ['none', 'mondo', 'usa', 'natura']
             && request.resource.data.updatedAt == request.time;
         }
-        function albumCreateOk() {
-          return validAlbumShape() && (
-            (albumId == 'mondo' && mondoCreate())
-            || (albumId == 'usa' && usaCreate())
-            || (albumId == 'natura' && naturaCreate()));
-        }
-        function albumUpdateOk() {
-          return validAlbumShape() && (
-            (albumId == 'mondo' && mondoUpdate())
-            || (albumId == 'usa' && usaUpdate())
-            || (albumId == 'natura' && naturaUpdate()));
-        }
 
+        // Lettura e cancellazione valgono per tutti i documenti; la scrittura degli album e' nei blocchi dedicati qui sotto.
         allow read: if request.auth != null && request.auth.uid == userId;
         allow create: if request.auth != null && request.auth.uid == userId
-          && ((albumId == 'state' && validState()) || (albumId == 'avatar' && validAvatar()) || albumCreateOk());
+          && ((albumId == 'state' && validState()) || (albumId == 'avatar' && validAvatar()));
         allow update: if request.auth != null && request.auth.uid == userId
-          && ((albumId == 'state' && validState() && request.resource.data.lastDay != resource.data.lastDay) || (albumId == 'avatar' && validAvatar()) || albumUpdateOk());
+          && ((albumId == 'state' && validState() && request.resource.data.lastDay != resource.data.lastDay) || (albumId == 'avatar' && validAvatar()));
         allow delete: if request.auth != null && request.auth.uid == userId;
+      }
+
+      // Album "mondo": 10 cartoline, ogni scoperta aggiunge esattamente una copia a una sola cartolina.
+      match /collections/mondo {
+        function shapeOk() {
+          let statePath = /databases/$(database)/documents/users/$(userId)/collections/state;
+          return request.resource.data.keys().hasOnly(['counts', 'updatedAt'])
+            && request.resource.data.keys().hasAll(['counts', 'updatedAt'])
+            && request.resource.data.counts is map
+            && request.resource.data.updatedAt == request.time
+            && existsAfter(statePath)
+            && (!exists(statePath) || getAfter(statePath).data.lastDay != get(statePath).data.lastDay);
+        }
+        function keysOk() { return request.resource.data.counts.keys().hasOnly(['m01', 'm02', 'm03', 'm04', 'm05', 'm06', 'm07', 'm08', 'm09', 'm10']); }
+        function total(c) { return c.get('m01', 0) + c.get('m02', 0) + c.get('m03', 0) + c.get('m04', 0) + c.get('m05', 0) + c.get('m06', 0) + c.get('m07', 0) + c.get('m08', 0) + c.get('m09', 0) + c.get('m10', 0); }
+
+        allow create: if request.auth != null && request.auth.uid == userId
+          && shapeOk() && keysOk()
+          && total(request.resource.data.counts) == 1;
+        allow update: if request.auth != null && request.auth.uid == userId
+          && shapeOk() && keysOk()
+          && request.resource.data.counts.diff(resource.data.counts).removedKeys().size() == 0
+          && request.resource.data.counts.diff(resource.data.counts).affectedKeys().size() == 1
+          && total(request.resource.data.counts) - total(resource.data.counts) == 1;
+      }
+      // Album "usa": 10 cartoline, ogni scoperta aggiunge esattamente una copia a una sola cartolina.
+      match /collections/usa {
+        function shapeOk() {
+          let statePath = /databases/$(database)/documents/users/$(userId)/collections/state;
+          return request.resource.data.keys().hasOnly(['counts', 'updatedAt'])
+            && request.resource.data.keys().hasAll(['counts', 'updatedAt'])
+            && request.resource.data.counts is map
+            && request.resource.data.updatedAt == request.time
+            && existsAfter(statePath)
+            && (!exists(statePath) || getAfter(statePath).data.lastDay != get(statePath).data.lastDay);
+        }
+        function keysOk() { return request.resource.data.counts.keys().hasOnly(['u01', 'u02', 'u03', 'u04', 'u05', 'u06', 'u07', 'u08', 'u09', 'u10']); }
+        function total(c) { return c.get('u01', 0) + c.get('u02', 0) + c.get('u03', 0) + c.get('u04', 0) + c.get('u05', 0) + c.get('u06', 0) + c.get('u07', 0) + c.get('u08', 0) + c.get('u09', 0) + c.get('u10', 0); }
+
+        allow create: if request.auth != null && request.auth.uid == userId
+          && shapeOk() && keysOk()
+          && total(request.resource.data.counts) == 1;
+        allow update: if request.auth != null && request.auth.uid == userId
+          && shapeOk() && keysOk()
+          && request.resource.data.counts.diff(resource.data.counts).removedKeys().size() == 0
+          && request.resource.data.counts.diff(resource.data.counts).affectedKeys().size() == 1
+          && total(request.resource.data.counts) - total(resource.data.counts) == 1;
+      }
+      // Album "natura": 10 cartoline, ogni scoperta aggiunge esattamente una copia a una sola cartolina.
+      match /collections/natura {
+        function shapeOk() {
+          let statePath = /databases/$(database)/documents/users/$(userId)/collections/state;
+          return request.resource.data.keys().hasOnly(['counts', 'updatedAt'])
+            && request.resource.data.keys().hasAll(['counts', 'updatedAt'])
+            && request.resource.data.counts is map
+            && request.resource.data.updatedAt == request.time
+            && existsAfter(statePath)
+            && (!exists(statePath) || getAfter(statePath).data.lastDay != get(statePath).data.lastDay);
+        }
+        function keysOk() { return request.resource.data.counts.keys().hasOnly(['n01', 'n02', 'n03', 'n04', 'n05', 'n06', 'n07', 'n08', 'n09', 'n10']); }
+        function total(c) { return c.get('n01', 0) + c.get('n02', 0) + c.get('n03', 0) + c.get('n04', 0) + c.get('n05', 0) + c.get('n06', 0) + c.get('n07', 0) + c.get('n08', 0) + c.get('n09', 0) + c.get('n10', 0); }
+
+        allow create: if request.auth != null && request.auth.uid == userId
+          && shapeOk() && keysOk()
+          && total(request.resource.data.counts) == 1;
+        allow update: if request.auth != null && request.auth.uid == userId
+          && shapeOk() && keysOk()
+          && request.resource.data.counts.diff(resource.data.counts).removedKeys().size() == 0
+          && request.resource.data.counts.diff(resource.data.counts).affectedKeys().size() == 1
+          && total(request.resource.data.counts) - total(resource.data.counts) == 1;
       }
 
       match /results/{resultId} {
