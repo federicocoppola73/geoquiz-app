@@ -117,7 +117,7 @@ function AppContent() {
   }, []);
 
   useEffect(() => {
-    // Prima apertura: splash di 2,5 s; dalle volte successive 1,2 s.
+    // Prima apertura: splash di 4 s; dalle volte successive 2,7 s (poi si aspetta comunque l'accesso salvato).
     let splashTimer: ReturnType<typeof setTimeout> | undefined;
     let cancelled = false;
     (async () => {
@@ -127,7 +127,7 @@ function AppContent() {
         if (first) await AsyncStorage.setItem('@terrahound/splash-seen', '1');
       } catch {}
       if (cancelled) return;
-      splashTimer = setTimeout(() => setSplashDone(true), first ? 2500 : 1200);
+      splashTimer = setTimeout(() => setSplashDone(true), first ? 4000 : 2700);
     })();
     return () => { cancelled = true; if (splashTimer) clearTimeout(splashTimer); };
   }, []);
