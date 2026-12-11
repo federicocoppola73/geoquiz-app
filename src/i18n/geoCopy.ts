@@ -11,7 +11,7 @@ export const GEO_QUESTION = {
   nature: l('Di quale luogo naturale si tratta?', 'Which natural place is it?', '¿De qué lugar natural se trata?', 'De quel site naturel s’agit-il ?', 'Um welchen Naturort geht es?'),
 } as const;
 
-export const GEO_LOADING = l('Preparo le domande…', 'Preparing the questions…', 'Preparando las preguntas…', 'Préparation des questions…', 'Fragen werden vorbereitet…');
+export const GEO_LOADING = l('Preparo le domande…\nLa prima volta può richiedere qualche secondo.', 'Preparing the questions…\nThe first time can take a few seconds.', 'Preparando las preguntas…\nLa primera vez puede tardar unos segundos.', 'Préparation des questions…\nLa première fois, cela peut prendre quelques secondes.', 'Fragen werden vorbereitet…\nBeim ersten Mal kann es einige Sekunden dauern.');
 export const GEO_UNAVAILABLE = l(
   'I dati geografici non sono ancora disponibili. Connettiti a internet e riprova.',
   'Geography data is not available yet. Connect to the internet and try again.',

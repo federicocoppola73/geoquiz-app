@@ -155,7 +155,8 @@ export function clueMultipliers(count: number): number[] {
 export type NatureFiles = Partial<Record<NatureSub, RawGeo[]>>;
 
 /** Costruisce i dati usabili dai file scaricati: fasce di notorieta' per gruppo e numero di indizi di ogni voce. */
-export function buildGeoDataset(files: { citta: RawGeo[]; monumenti: RawGeo[]; regioni: RawGeo[]; nomi: GeoNames; natura?: NatureFiles }): GeoDataset {
+/** Costruisce i dati senza ancora contare gli indizi di ogni voce (clueCount): e' la parte veloce. */
+function createGeoDataset(files: { citta: RawGeo[]; monumenti: RawGeo[]; regioni: RawGeo[]; nomi: GeoNames; natura?: NatureFiles }): GeoDataset {
   const make = (kind: GeoKind, raw: RawGeo[], sub?: NatureSub): GeoItem[] => {
     const base = raw.map((r) => ({ ...r, id: r.i, kind, sub, tier: 1 as 0 | 1 | 2, points: BASE_POINTS, clueCount: 0 }));
     // Le voci sono moltissime e per lo piu' poco note: "facili" solo il 10% piu' noto (pagine Wikipedia), "medie" fino al 40%.
@@ -171,14 +172,38 @@ export function buildGeoDataset(files: { citta: RawGeo[]; monumenti: RawGeo[]; r
   // Natura: ogni tipo (montagne, laghi...) ha le sue fasce di notorieta'
   const nature = (Object.keys(files.natura ?? {}) as NatureSub[]).flatMap((sub) => make('nature', files.natura?.[sub] ?? [], sub));
   const items = { city: make('city', files.citta), monument: make('monument', files.monumenti), region: make('region', files.regioni), nature };
-  const data: GeoDataset = {
+  return {
     items,
     byId: { city: new Map(), monument: new Map(), region: new Map(), nature: new Map() },
     names: files.nomi,
   };
-  (Object.keys(items) as GeoKind[]).forEach((kind) => {
-    items[kind].forEach((item) => { data.byId[kind].set(item.id, item); item.clueCount = getGeoClues(item, data, 'en').length; });
+}
+
+export function buildGeoDataset(files: { citta: RawGeo[]; monumenti: RawGeo[]; regioni: RawGeo[]; nomi: GeoNames; natura?: NatureFiles }): GeoDataset {
+  const data = createGeoDataset(files);
+  (Object.keys(data.items) as GeoKind[]).forEach((kind) => {
+    data.items[kind].forEach((item) => { data.byId[kind].set(item.id, item); item.clueCount = getGeoClues(item, data, 'en').length; });
   });
+  return data;
+}
+
+/**
+ * Come buildGeoDataset, ma a piccoli pezzi: dopo circa 12 ms di lavoro cede il controllo, cosi' sul telefono i pulsanti
+ * e le schermate restano utilizzabili mentre i dati si preparano (di solito qualche secondo sugli Android meno veloci).
+ */
+export async function buildGeoDatasetAsync(files: { citta: RawGeo[]; monumenti: RawGeo[]; regioni: RawGeo[]; nomi: GeoNames; natura?: NatureFiles }): Promise<GeoDataset> {
+  const pause = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
+  await pause();
+  const data = createGeoDataset(files);
+  await pause();
+  let sliceStart = Date.now();
+  for (const kind of Object.keys(data.items) as GeoKind[]) {
+    for (const item of data.items[kind]) {
+      data.byId[kind].set(item.id, item);
+      item.clueCount = getGeoClues(item, data, 'en').length;
+      if (Date.now() - sliceStart > 12) { await pause(); sliceStart = Date.now(); }
+    }
+  }
   return data;
 }
 

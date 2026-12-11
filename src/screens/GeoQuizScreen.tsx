@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { StatusBar, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, StatusBar, StyleSheet, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AnswerGrid, ClueHeader, CluePanel, FeedbackCard, GhostButton, QuizFrame, QuizResult, SectionLabel } from '../components/kk/quiz';
@@ -57,6 +57,7 @@ export default function GeoQuizScreen({ kind, locale, onBack, daily = null, duel
         <ScreenHeaderBack onPress={onBack} label={copy.back} />
       </View>
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: s(30) }}>
+        {!tried && <ActivityIndicator size="large" color={kk.white} style={{ marginBottom: s(18) }} />}
         <KText style={{ textAlign: 'center', fontFamily: fonts.bold, fontSize: s(18), lineHeight: s(24), color: kk.white }}>{tried ? GEO_UNAVAILABLE[locale] : GEO_LOADING[locale]}</KText>
       </View>
     </View>
