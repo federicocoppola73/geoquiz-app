@@ -1,0 +1,62 @@
+{
+  "project_info": {
+    "project_number": "561509481895",
+    "project_id": "terrahound-b01cb",
+    "storage_bucket": "terrahound-b01cb.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:561509481895:android:cc1f1fbe69024873594a82",
+        "android_client_info": {
+          "package_name": "com.terrahound.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "561509481895-i7t3miqsuquposva4ogt9uj3blgdd0hc.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.terrahound.app",
+            "certificate_hash": "f2f1132c9304a99a1a4de9e834198f1f69e83e95"
+          }
+        },
+        {
+          "client_id": "561509481895-ub5t6466fhmk7me1fu7vjkmt2roia4nc.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.terrahound.app",
+            "certificate_hash": "5cbeeaa0e5686095fc5ef91b808e74bf1a3850d3"
+          }
+        },
+        {
+          "client_id": "561509481895-ooe4ul7rnvcicajntt74lho622dv9ucs.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAw80ZvVyXPO1IKAxi0WzyEBzF4Rekn65Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "561509481895-ooe4ul7rnvcicajntt74lho622dv9ucs.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "561509481895-thpl7o4lcjhkj908sn46grget0sb15rb.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.terrahound.app"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

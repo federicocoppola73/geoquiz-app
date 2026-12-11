@@ -22,6 +22,7 @@
     },
     "android": {
       "package": "com.terrahound.app",
+      "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {
         "foregroundImage": "./assets/brand/adaptive-icon.png",
         "backgroundColor": "#023A87"
