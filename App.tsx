@@ -81,6 +81,7 @@ function AppContent() {
   const [settingsLoaded, setSettingsLoaded] = useState(false);
   const [authUser, setAuthUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
+  const [splashDone, setSplashDone] = useState(false);
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
   const [dailyReward, setDailyReward] = useState<DailyRewardResult | null>(null);
   const [cardDrop, setCardDrop] = useState<CardDrop | null>(null);
@@ -99,8 +100,17 @@ function AppContent() {
   const [leaderboardScope, setLeaderboardScope] = useState<'global' | 'national'>('global');
   const [leaderboardMetric, setLeaderboardMetric] = useState<'xp' | 'points'>('xp');
 
-  // Database dei giocatori (Wikidata): si aggiorna in silenzio all'avvio e si carica in memoria, senza bloccare niente.
-  useEffect(() => { prepareGeoData(); prepareSeenItems(); }, []);
+  // Elenchi delle domande gia' viste: leggeri, si caricano subito.
+  useEffect(() => { prepareSeenItems(); }, []);
+
+  // Dati di geografia (circa 6 MB di JSON): costruirli blocca il telefono per diversi secondi sugli Android meno veloci.
+  // Si parte solo quando la schermata iniziale e l'accesso sono finiti, e 2 secondi dopo che la home si e' disegnata.
+  const appReady = screen !== 'splash' && screen !== 'gate';
+  useEffect(() => {
+    if (!appReady) return;
+    const timer = setTimeout(() => prepareGeoData(), 2000);
+    return () => clearTimeout(timer);
+  }, [appReady]);
 
   useEffect(() => {
     void flushPendingReports().catch((error) => console.warn('Unable to retry pending reports:', error));
@@ -117,12 +127,16 @@ function AppContent() {
         if (first) await AsyncStorage.setItem('@terrahound/splash-seen', '1');
       } catch {}
       if (cancelled) return;
-      splashTimer = setTimeout(() => {
-        setScreen(auth.currentUser ? 'home' : 'gate');
-      }, first ? 2500 : 1200);
+      splashTimer = setTimeout(() => setSplashDone(true), first ? 2500 : 1200);
     })();
     return () => { cancelled = true; if (splashTimer) clearTimeout(splashTimer); };
   }, []);
+
+  // Si lascia la splash solo quando il tempo e' passato E Firebase ha ripristinato l'accesso salvato:
+  // decidere prima manderebbe alla schermata di accesso anche chi e' gia' dentro.
+  useEffect(() => {
+    if (splashDone && authReady) setScreen((current) => (current === 'splash' ? (auth.currentUser ? 'home' : 'gate') : current));
+  }, [splashDone, authReady]);
 
   useEffect(() => {
     let firstEvent = true;
