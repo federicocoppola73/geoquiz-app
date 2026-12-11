@@ -16,3 +16,7 @@ yarn-debug.log*
 # Copie manuali dei file env (possono contenere chiavi)
 *Copia*
 *copia*
+
+# Chiavi private: mai nel repository
+*-firebase-adminsdk-*.json
+credentials.json
