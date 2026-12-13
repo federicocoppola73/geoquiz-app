@@ -27,6 +27,9 @@ const store = createDownloadedStore<GeoDataset>({
 export const prepareGeoData = () => store.prepare();
 export const getGeoData = () => store.get();
 
+/** Carica i dati gia' sul telefono (inclusi nell'app o scaricati), senza aspettare la rete. */
+export const loadGeoData = () => store.load();
+
 /** Carica e, se serve, aggiorna i dati. */
 export async function refreshGeoData(): Promise<void> {
   await store.load();

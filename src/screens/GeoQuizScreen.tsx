@@ -21,7 +21,7 @@ import type { DailyTemplate } from '../data/challengeCatalog';
 import { decodeRound, encodeRound } from '../utils/duelRound';
 import { getRoundHints } from '../services/quizHints';
 import { calculateQuizXp, createQuizResultId, recordCompletedQuiz } from '../services/quizResults';
-import { findGeoItem, getGeoData, refreshGeoData } from '../services/geoData';
+import { findGeoItem, getGeoData, loadGeoData, refreshGeoData } from '../services/geoData';
 import { clueMultipliers, createGeoRound, getGeoClues, pickName, GEO_ROUND_LENGTH, type GeoDataset, type GeoKind, type GeoQuestion } from '../utils/geoFormat';
 import { markSeen } from '../services/seenItems';
 
@@ -39,11 +39,18 @@ export default function GeoQuizScreen({ kind, locale, onBack, daily = null, duel
   useEffect(() => {
     if (data) return;
     let alive = true;
-    void refreshGeoData().catch(() => undefined).finally(() => {
-      if (!alive) return;
-      setData(getGeoData());
-      setTried(true);
-    });
+    // Prima si gioca con i dati gia' sul telefono; l'eventuale aggiornamento si scarica in sottofondo.
+    void loadGeoData()
+      .then((local) => {
+        if (alive && local) setData(local);
+        return refreshGeoData();
+      })
+      .catch(() => undefined)
+      .finally(() => {
+        if (!alive) return;
+        setData((current) => current ?? getGeoData());
+        setTried(true);
+      });
     return () => { alive = false; };
   }, []);
 

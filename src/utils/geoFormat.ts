@@ -55,7 +55,11 @@ export function flagOf(names: GeoNames, countryId: string): string {
   return String.fromCodePoint(...[...code].map((ch) => 0x1f1e6 + ch.charCodeAt(0) - 65));
 }
 
+/** Mentre si contano gli indizi il testo non serve: toLocaleString, ripetuto decine di migliaia di volte, sui telefoni e' lentissimo. */
+let countingClues = false;
+
 const fmtNumber = (value: number, locale: SupportedLocale, digits = 0): string => {
+  if (countingClues) return '0';
   try { return value.toLocaleString(locale, { maximumFractionDigits: digits }); } catch { return String(Math.round(value)); }
 };
 const fmtYear = (year: number, locale: SupportedLocale): string => (year < 0 ? `${-year} ${GEO_BC[locale]}` : String(year));
@@ -143,6 +147,12 @@ export function getGeoClues(item: GeoItem, data: GeoDataset, locale: SupportedLo
   return clues;
 }
 
+/** Quanti indizi ha una voce, senza formattare i numeri. */
+function countGeoClues(item: GeoItem, data: GeoDataset): number {
+  countingClues = true;
+  try { return getGeoClues(item, data, 'en').length; } finally { countingClues = false; }
+}
+
 /** Moltiplicatori dei punti per numero di indizio svelato (sempre un valore per ogni indizio). */
 export function clueMultipliers(count: number): number[] {
   if (count >= 6) return [1, 0.8, 0.6, 0.45, 0.3, 0.2];
@@ -182,7 +192,7 @@ function createGeoDataset(files: { citta: RawGeo[]; monumenti: RawGeo[]; regioni
 export function buildGeoDataset(files: { citta: RawGeo[]; monumenti: RawGeo[]; regioni: RawGeo[]; nomi: GeoNames; natura?: NatureFiles }): GeoDataset {
   const data = createGeoDataset(files);
   (Object.keys(data.items) as GeoKind[]).forEach((kind) => {
-    data.items[kind].forEach((item) => { data.byId[kind].set(item.id, item); item.clueCount = getGeoClues(item, data, 'en').length; });
+    data.items[kind].forEach((item) => { data.byId[kind].set(item.id, item); item.clueCount = countGeoClues(item, data); });
   });
   return data;
 }
@@ -200,7 +210,7 @@ export async function buildGeoDatasetAsync(files: { citta: RawGeo[]; monumenti: 
   for (const kind of Object.keys(data.items) as GeoKind[]) {
     for (const item of data.items[kind]) {
       data.byId[kind].set(item.id, item);
-      item.clueCount = getGeoClues(item, data, 'en').length;
+      item.clueCount = countGeoClues(item, data);
       if (Date.now() - sliceStart > 12) { await pause(); sliceStart = Date.now(); }
     }
   }
