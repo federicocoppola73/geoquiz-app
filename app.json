@@ -4,6 +4,13 @@
     "slug": "terrahound",
     "scheme": "terrahound",
     "version": "1.0.3",
+    "locales": {
+      "it": "./locales/it.json",
+      "en": "./locales/en.json",
+      "es": "./locales/es.json",
+      "fr": "./locales/fr.json",
+      "de": "./locales/de.json"
+    },
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "icon": "./assets/brand/icon.png",
@@ -29,6 +36,20 @@
       }
     },
     "plugins": [
+      [
+        "expo-localization",
+        {
+          "supportedLocales": {
+            "ios": [
+              "it",
+              "en",
+              "es",
+              "fr",
+              "de"
+            ]
+          }
+        }
+      ],
       [
         "@react-native-google-signin/google-signin",
         {
