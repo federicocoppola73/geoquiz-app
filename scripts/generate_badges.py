@@ -36,6 +36,12 @@ ICONS = {
     'weekpodium': f'<path d="{PODIUM}"/><path d="{star(60, 39, 7.5)}"/>',
 }
 
+# Badge singoli: solo oro, file senza suffisso del livello.
+SINGLE = {
+    # Primo viaggio: mappamondo
+    'kickoff': '<circle cx="60" cy="61" r="22"/><ellipse cx="60" cy="61" rx="9" ry="22"/><path d="M38 61 H82"/>',
+}
+
 
 def svg(icon: str, color: str) -> str:
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="-8 -8 136 136">
@@ -53,6 +59,10 @@ def main():
             target = OUT / f'badge_{badge}_{tier}.png'
             subprocess.run(['rsvg-convert', '-w', '360', '-h', '360', '-o', str(target)], input=svg(icon, color).encode(), check=True)
             print('ok', target.name)
+    for badge, icon in SINGLE.items():
+        target = OUT / f'badge_{badge}.png'
+        subprocess.run(['rsvg-convert', '-w', '360', '-h', '360', '-o', str(target)], input=svg(icon, TIERS['gold']).encode(), check=True)
+        print('ok', target.name)
 
 
 if __name__ == '__main__':
