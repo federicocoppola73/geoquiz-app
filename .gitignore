@@ -20,5 +20,4 @@ yarn-debug.log*
 # Chiavi private: mai nel repository
 *-firebase-adminsdk-*.json
 credentials.json
-"*.jks" 
-"*.jks" 
+*.jks
