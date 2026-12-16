@@ -26,3 +26,11 @@ python tools/dati/incorpora_dati.py ../geoquiz-data/generated
 - `google-services.json` (Android) e l'URL scheme iOS di Google Sign-In in `app.json` (ora c'è un valore provvisorio `…-provvisorio`, solo per far partire l'app: va sostituito con quello vero del progetto Firebase prima di una build iOS).
 - Progetto EAS (`eas init`), nome e identificatori (`com.terrahound.app` scelto, da confermare solo alla prima pubblicazione).
 - Icona e splash in `assets/brand/` (quelle di TerraHound).
+
+## Badge e condivisione
+- 11 badge (`src/data/badges.ts`). **Singoli** (oro): Primo viaggio (primo quiz), Serie di 7 (7 giorni di fila). **A livelli** (bronzo/argento/oro): Cecchino (round 10/10: 1/5/15), Duellante (duelli vinti: 5/15/30), Collezionista (album completati: 1/2/3), uno per modalità (Esploratore urbano = City ID, Cacciatore di monumenti = Landmark ID, Cartografo = Region ID, Naturalista = Nature ID: round completati 5/20/50), Podio del weekend e Podio della settimana (tornei chiusi nei primi 3 posti: 5/10/20, contati dai bonus `prize_*` scritti dalla Cloud Function dei premi).
+- `checkBadges()` (`src/services/badges.ts`) controlla i traguardi dopo ogni cambio di XP/punti, dopo il premio giornaliero e a ogni cambio schermata, mai durante un quiz. Un documento `users/{uid}/badges/{id}` = `{ level, unlockedAt }`; il livello può solo salire. Controllo lato app, non a prova di barare.
+- Schermata "I miei badge" dal Profilo; finestra di festa allo sblocco; "Condividi" crea una scheda 1080x1920 (`BadgeShareCard`, `react-native-view-shot` + `expo-sharing`) con QR e link.
+- Link: `SHARE_URL` (`https://fcdeveloperapps.github.io/terrahound/`) è una pagina di reindirizzamento (sorgente in `web/`, da pubblicare su GitHub Pages). In `web/index.html` `IOS_URL` è ancora la ricerca nell’App Store: va sostituito con il link diretto dell’app. Se cambia l'indirizzo, rigenera `assets/ui/qr_terrahound.png`.
+- Icone: `python scripts/generate_badges.py` (serve `rsvg-convert`).
+- **Regole Firestore da ripubblicare** (sezione `badges`) e **nuova build** (due librerie native nuove).
