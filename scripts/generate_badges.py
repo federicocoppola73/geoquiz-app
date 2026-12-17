@@ -31,6 +31,10 @@ ICONS = {
     'cartographer': '<path d="M40 46 L53 42 L67 48 L80 44 V76 L67 80 L53 74 L40 78 Z"/><path d="M53 42 V74 M67 48 V80"/>',
     # Nature ID: abete
     'naturalist': '<path d="M60 38 L48 56 H54 L44 71 H76 L66 56 H72 Z"/><path d="M60 71 V83"/>',
+    # Chrono North-South: bussola
+    'navigator': '<circle cx="60" cy="62" r="22"/><path d="M60 46 L66 62 L60 78 L54 62 Z"/><path d="M60 40 V44 M60 80 V84"/>',
+    # Chrono Measures: righello
+    'surveyor': '<rect x="36" y="54" width="48" height="18" rx="3"/><path d="M44 54 V63 M52 54 V60 M60 54 V63 M68 54 V60 M76 54 V63"/>',
     # Tornei: podio, con il sole (weekend) o la stella (settimana)
     'weekendpodium': f'<path d="{PODIUM}"/><circle cx="60" cy="39" r="5"/>',
     'weekpodium': f'<path d="{PODIUM}"/><path d="{star(60, 39, 7.5)}"/>',

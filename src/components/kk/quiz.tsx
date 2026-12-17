@@ -9,10 +9,10 @@ import type { SupportedLocale } from '../../i18n/locales';
 import { clearTournamentFeedback, useTournamentFeedback } from '../../services/tournaments';
 import { playSound } from '../../services/sound';
 
-export type QuizKind = 'city' | 'monument' | 'region' | 'nature';
+export type QuizKind = 'city' | 'monument' | 'region' | 'nature' | 'chrono-northsouth' | 'chrono-measures';
 
-const MODE_ART = { city: img.modeCity, monument: img.modeMonument, region: img.modeRegion, nature: img.modeNature } as const;
-const MODE_TITLE: Record<QuizKind, string> = { city: 'CITY ID', monument: 'LANDMARK ID', region: 'REGION ID', nature: 'NATURE ID' };
+const MODE_ART = { city: img.modeCity, monument: img.modeMonument, region: img.modeRegion, nature: img.modeNature, 'chrono-northsouth': img.modeChronoNorthSouth, 'chrono-measures': img.modeChronoMeasures } as const;
+const MODE_TITLE: Record<QuizKind, string> = { city: 'CITY ID', monument: 'LANDMARK ID', region: 'REGION ID', nature: 'NATURE ID', 'chrono-northsouth': 'NORTH-SOUTH', 'chrono-measures': 'MEASURES' };
 
 /** Card with the same look as the Home / Sfide cards. */
 export function KCard({ children, style }: { children: React.ReactNode; style?: object }) {
@@ -52,7 +52,7 @@ export function QuizFrame({ kind, onBack, points, index, total, question, hideBo
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: (footer ? s(190) : s(28)) + lift }}>
           <View style={{ height: s(50), flexDirection: 'row', alignItems: 'center', paddingHorizontal: s(10), marginTop: s(2) }}>
             <ScreenHeaderBack onPress={onBack} label="Back" />
-            <KText style={{ flex: 1, textAlign: 'center', fontFamily: fonts.condHeavyItalic, fontSize: s(29), color: kk.white }}>{MODE_TITLE[kind]}</KText>
+            <KText numberOfLines={1} adjustsFontSizeToFit style={{ flex: 1, textAlign: 'center', fontFamily: fonts.condHeavyItalic, fontSize: s(29), color: kk.white }}>{MODE_TITLE[kind]}</KText>
             <View style={{ minWidth: s(40), alignItems: 'flex-end' }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', height: s(32), paddingLeft: s(8), paddingRight: s(11), borderRadius: s(16), backgroundColor: 'rgba(10,45,86,0.9)', borderWidth: 1, borderColor: 'rgba(96,150,215,0.4)' }}>
                 <Star size={s(19)} />
