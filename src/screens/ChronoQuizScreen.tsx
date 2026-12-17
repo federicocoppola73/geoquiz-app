@@ -50,9 +50,13 @@ function buildSources(mode: ChronoMode, data: GeoDataset): ChronoSources | null 
   const height: ChronoEntry[] = [];
   const length: ChronoEntry[] = [];
   const area: ChronoEntry[] = [];
+  // Alcuni elementi stanno in piu' categorie per un errore dei dati (es. il lago Biwa e' anche tra i fiumi): un lago non e' un fiume.
+  const lakeIds = new Set(data.items.nature.filter((item) => item.sub === 'lake').map((item) => item.id));
+  const seenHeight = new Set<string>();
   for (const item of data.items.nature) {
-    if ((item.sub === 'mountain' || item.sub === 'volcano') && item.alt && item.alt > 0) height.push({ id: item.id, value: item.alt, fame: item.l });
-    else if (item.sub === 'river' && item.len && item.len > 0) length.push({ id: item.id, value: item.len, fame: item.l });
+    if ((item.sub === 'mountain' || item.sub === 'volcano') && item.alt && item.alt > 0) {
+      if (!seenHeight.has(item.id)) { seenHeight.add(item.id); height.push({ id: item.id, value: item.alt, fame: item.l }); }
+    } else if (item.sub === 'river' && item.len && item.len > 0 && !lakeIds.has(item.id)) length.push({ id: item.id, value: item.len, fame: item.l });
     else if (item.sub === 'lake' && item.sup && item.sup > 0 && !VARIABLE_LAKES.some((name) => (item.n[0] ?? '').toLowerCase().includes(name))) area.push({ id: item.id, value: item.sup, fame: item.l });
   }
   return height.length + length.length + area.length >= CHRONO_CARDS ? { height, length, area } : null;
