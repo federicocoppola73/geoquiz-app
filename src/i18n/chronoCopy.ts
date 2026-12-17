@@ -9,25 +9,25 @@ const l = (it: string, en: string, es: string, fr: string, de: string): L => ({ 
 export const CHRONO_KIND: Record<ChronoKind, { question: L; hint: L; first: L; last: L }> = {
   city: {
     question: l('Ordina le città da nord a sud', 'Sort the cities from north to south', 'Ordena las ciudades de norte a sur', 'Classe les villes du nord au sud', 'Sortiere die Städte von Nord nach Süd'),
-    hint: l('Tocca le carte dalla più a nord alla più a sud', 'Tap the cards from the most northern to the most southern', 'Toca las cartas de la más al norte a la más al sur', 'Touche les cartes de la plus au nord à la plus au sud', 'Tippe die Karten von der nördlichsten zur südlichsten an'),
+    hint: l('Tocca le città dalla più a nord alla più a sud', 'Tap the cities from the most northern to the most southern', 'Toca las ciudades de la más al norte a la más al sur', 'Touche les villes de la plus au nord à la plus au sud', 'Tippe die Städte von der nördlichsten zur südlichsten an'),
     first: l('PIÙ A NORD', 'MOST NORTHERN', 'MÁS AL NORTE', 'PLUS AU NORD', 'AM WEITESTEN NÖRDLICH'),
     last: l('PIÙ A SUD', 'MOST SOUTHERN', 'MÁS AL SUR', 'PLUS AU SUD', 'AM WEITESTEN SÜDLICH'),
   },
   height: {
     question: l('Ordina montagne e vulcani per altezza', 'Sort the mountains and volcanoes by height', 'Ordena montañas y volcanes por altura', 'Classe les montagnes et volcans par hauteur', 'Sortiere Berge und Vulkane nach Höhe'),
-    hint: l('Tocca le carte dalla più bassa alla più alta', 'Tap the cards from the lowest to the highest', 'Toca las cartas de la más baja a la más alta', 'Touche les cartes de la plus basse à la plus haute', 'Tippe die Karten vom niedrigsten zum höchsten an'),
-    first: l('PIÙ BASSA', 'LOWEST', 'MÁS BAJA', 'PLUS BASSE', 'NIEDRIGSTER'),
-    last: l('PIÙ ALTA', 'HIGHEST', 'MÁS ALTA', 'PLUS HAUTE', 'HÖCHSTER'),
+    hint: l('Tocca montagne e vulcani dal meno alto al più alto', 'Tap the mountains and volcanoes from the lowest to the highest', 'Toca montañas y volcanes del más bajo al más alto', 'Touche les montagnes et volcans du plus bas au plus haut', 'Tippe Berge und Vulkane vom niedrigsten zum höchsten an'),
+    first: l('MENO ALTO', 'LOWEST', 'MÁS BAJO', 'PLUS BAS', 'NIEDRIGSTER'),
+    last: l('PIÙ ALTO', 'HIGHEST', 'MÁS ALTO', 'PLUS HAUT', 'HÖCHSTER'),
   },
   length: {
     question: l('Ordina i fiumi per lunghezza', 'Sort the rivers by length', 'Ordena los ríos por longitud', 'Classe les fleuves par longueur', 'Sortiere die Flüsse nach Länge'),
-    hint: l('Tocca le carte dal più corto al più lungo', 'Tap the cards from the shortest to the longest', 'Toca las cartas del más corto al más largo', 'Touche les cartes du plus court au plus long', 'Tippe die Karten vom kürzesten zum längsten an'),
+    hint: l('Tocca i fiumi dal più corto al più lungo', 'Tap the rivers from the shortest to the longest', 'Toca los ríos del más corto al más largo', 'Touche les fleuves du plus court au plus long', 'Tippe die Flüsse vom kürzesten zum längsten an'),
     first: l('PIÙ CORTO', 'SHORTEST', 'MÁS CORTO', 'PLUS COURT', 'KÜRZESTER'),
     last: l('PIÙ LUNGO', 'LONGEST', 'MÁS LARGO', 'PLUS LONG', 'LÄNGSTER'),
   },
   area: {
     question: l('Ordina i laghi per superficie', 'Sort the lakes by surface area', 'Ordena los lagos por superficie', 'Classe les lacs par superficie', 'Sortiere die Seen nach Fläche'),
-    hint: l('Tocca le carte dal più piccolo al più grande', 'Tap the cards from the smallest to the largest', 'Toca las cartas del más pequeño al más grande', 'Touche les cartes du plus petit au plus grand', 'Tippe die Karten vom kleinsten zum größten an'),
+    hint: l('Tocca i laghi dal più piccolo al più grande', 'Tap the lakes from the smallest to the largest', 'Toca los lagos del más pequeño al más grande', 'Touche les lacs du plus petit au plus grand', 'Tippe die Seen vom kleinsten zum größten an'),
     first: l('PIÙ PICCOLO', 'SMALLEST', 'MÁS PEQUEÑO', 'PLUS PETIT', 'KLEINSTER'),
     last: l('PIÙ GRANDE', 'LARGEST', 'MÁS GRANDE', 'PLUS GRAND', 'GRÖSSTER'),
   },
