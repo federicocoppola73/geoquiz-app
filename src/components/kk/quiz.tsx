@@ -12,7 +12,7 @@ import { playSound } from '../../services/sound';
 export type QuizKind = 'city' | 'monument' | 'region' | 'nature' | 'chrono-northsouth' | 'chrono-measures';
 
 const MODE_ART = { city: img.modeCity, monument: img.modeMonument, region: img.modeRegion, nature: img.modeNature, 'chrono-northsouth': img.modeChronoNorthSouth, 'chrono-measures': img.modeChronoMeasures } as const;
-const MODE_TITLE: Record<QuizKind, string> = { city: 'CITY ID', monument: 'LANDMARK ID', region: 'REGION ID', nature: 'NATURE ID', 'chrono-northsouth': 'CHRONO NORTH-SOUTH', 'chrono-measures': 'CHRONO MEASURES' };
+const MODE_TITLE: Record<QuizKind, string> = { city: 'CITY ID', monument: 'LANDMARK ID', region: 'REGION ID', nature: 'NATURE ID', 'chrono-northsouth': 'NORTH-SOUTH', 'chrono-measures': 'MEASURES' };
 
 /** Card with the same look as the Home / Sfide cards. */
 export function KCard({ children, style }: { children: React.ReactNode; style?: object }) {

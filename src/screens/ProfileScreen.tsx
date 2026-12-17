@@ -63,8 +63,8 @@ const MODE_LABELS: Record<string, Record<SupportedLocale, string>> = {
   monument:{it:'Monumento ID',en:'Landmark ID',es:'Monumento ID',fr:'Monument ID',de:'Denkmal-ID'},
   region:{it:'Regione ID',en:'Region ID',es:'Región ID',fr:'Région ID',de:'Regionen-ID'},
   nature:{it:'Natura ID',en:'Nature ID',es:'Naturaleza ID',fr:'Nature ID',de:'Natur-ID'},
-  'chrono-northsouth':{it:'Chrono Nord-Sud',en:'Chrono North-South',es:'Chrono Norte-Sur',fr:'Chrono Nord-Sud',de:'Chrono Nord-Süd'},
-  'chrono-measures':{it:'Chrono Misure',en:'Chrono Measures',es:'Chrono Medidas',fr:'Chrono Mesures',de:'Chrono Messungen'},
+  'chrono-northsouth':{it:'Nord-Sud',en:'North-South',es:'Norte-Sur',fr:'Nord-Sud',de:'Nord-Süd'},
+  'chrono-measures':{it:'Misure',en:'Measures',es:'Medidas',fr:'Mesures',de:'Messungen'},
 };
 
 export default function ProfileScreen({ locale, authUser, userProfile, onBack, onTabPress, onSignOut, onViewAllHistory, onViewStatistics, onViewCollections, onViewBadges, rank, nationalRank, pointsGlobalRank, pointsNationalRank, onOpenLeaderboard }: Props) {
