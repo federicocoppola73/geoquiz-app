@@ -104,7 +104,7 @@ function ModeTile({ s, item, onPress, width }: { s: (n: number) => number; item:
           <Art source={item.art} resizeMode="stretch" />
           <View style={{ position: 'absolute', left: s(10), right: s(10), top: '58%', bottom: s(6 * k), alignItems: 'center', justifyContent: 'center' }}>
             {item.lines.map((line) => (
-              <KText key={line} numberOfLines={1} adjustsFontSizeToFit style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(29 * k), lineHeight: s(32 * k), color: kk.white, textShadowColor: 'rgba(0,0,0,0.55)', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 3 }}>{line}</KText>
+              <KText key={line} numberOfLines={1} adjustsFontSizeToFit style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(29 * k * (line.length > 9 ? 0.84 : 1)), lineHeight: s(32 * k), color: kk.white, textShadowColor: 'rgba(0,0,0,0.55)', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 3 }}>{line}</KText>
             ))}
           </View>
         </View>
