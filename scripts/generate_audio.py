@@ -353,19 +353,19 @@ def music_loop():
         for i, (bass, tones) in enumerate(chords):
             t0 = rep * total + i * bar
             for n in tones:
-                big.add(pad(midi(n), bar + 0.5, attack=0.5, release=0.7, cutoff=900), max(t0 - 0.2, 0), 0.12)
+                big.add(pad(midi(n), bar + 0.5, attack=0.6, release=0.8, cutoff=700), max(t0 - 0.2, 0), 0.13)
             # basso: radice e quinta, morbido
             for at, off, g in [(0.0, 0, 0.9), (2.0, 7, 0.65), (3.0, 0, 0.5)]:
-                big.add(pluck(midi(bass + off), 1.0, 0.996, 0.12), t0 + at * beat, g * 0.6)
+                big.add(pluck(midi(bass + off), 1.0, 0.996, 0.08), t0 + at * beat, g * 0.5)
             # chitarra: arpeggio a ottavi (su, giu')
             order = [0, 1, 2, 1, 2, 1, 0, 1] if i % 2 == 0 else [0, 2, 1, 2, 0, 2, 1, 2]
             for k, idx in enumerate(order):
-                big.add(pluck(midi(tones[idx] + 12), 1.3, 0.9985, 0.5), t0 + k * beat / 2, 0.40 if k % 4 == 0 else 0.26)
+                big.add(pluck(midi(tones[idx]), 1.3, 0.9985, 0.22), t0 + k * beat / 2, 0.34 if k % 4 == 0 else 0.20)
             # percussioni: tamburo a cornice sull'1 e sul 'e' del 3, shaker sui sedicesimi
-            big.add(frame_drum(0.4, 92, 11), t0, 0.5)
-            big.add(frame_drum(0.35, 105, 13), t0 + 2.5 * beat, 0.33)
+            big.add(frame_drum(0.4, 92, 11), t0, 0.32)
+            big.add(frame_drum(0.35, 105, 13), t0 + 2.5 * beat, 0.18)
             for k in range(8):
-                big.add(shaker(i * 8 + k), t0 + k * beat / 2 + beat / 4, 0.12)
+                big.add(lp(shaker(i * 8 + k), 6500, 2), t0 + k * beat / 2 + beat / 4, 0.045)
         # melodia: flauto in pentatonica di re
         mel = [  # (battuta, battito, nota midi, durata in battiti)
             (0, 0.0, 78, 1.5), (0, 2.0, 81, 1.0), (0, 3.0, 78, 1.0),
@@ -378,12 +378,13 @@ def music_loop():
             (7, 0.0, 81, 2.0), (7, 2.0, 78, 1.0), (7, 3.0, 76, 1.0),
         ]
         for j, (b, bt, note, d) in enumerate(mel):
-            big.add(flute(midi(note), d * beat + 0.15, seed=j + 1), rep * total + b * bar + bt * beat, 0.34)
-            big.add(kalimba(midi(note + 12), 0.9, 0.7), rep * total + b * bar + bt * beat, 0.08)
-    wet = reverb(big.buf, 1.8, 0.26, 4200)
+            big.add(lp(flute(midi(note - 12), d * beat + 0.25, vibrato=0.003, breath=0.02, attack=0.16, release=0.35, seed=j + 1), 2600, 2), rep * total + b * bar + bt * beat, 0.34)
+    wet = reverb(big.buf, 2.0, 0.28, 3000)
+    wet = lp(wet, 4200, 2)              # niente acuti taglienti (prima di ritagliare: il giro resta continuo)
     x = wet[int(total * SR):int(2 * total * SR)]
     x = x - np.mean(x)
-    x = x / (np.max(np.abs(x)) + 1e-9) * 0.62
+    x = np.tanh(1.6 * x / (np.max(np.abs(x)) + 1e-9))   # comprime i picchi: suono piu' piatto e morbido
+    x = x / (np.sqrt(np.mean(x ** 2)) + 1e-9) * 0.105    # stesso volume medio di prima
     return x
 
 
