@@ -62,10 +62,13 @@ import { collectionsCopy } from './src/i18n/collectionsCopy';
 import MissionRewardModal, { type MissionReward } from './src/components/kk/MissionRewardModal';
 import UpdateRequiredModal from './src/components/kk/UpdateRequiredModal';
 import { checkUpdateRequired, type UpdateRequired } from './src/services/updateCheck';
+import { initSound, playSound, setMusicWanted } from './src/services/sound';
 
 const LANGUAGE_KEY = '@terrahound/language';
 
 type Screen = 'splash' | 'gate' | 'home' | 'challenges' | 'play' | 'cityQuiz' | 'monumentQuiz' | 'regionQuiz' | 'natureQuiz' | 'settings' | 'profile' | 'matchHistory' | 'statistics' | 'leaderboard' | 'tournament' | 'duels' | 'collections' | 'badges';
+// Schermate in cui la musica NON suona: solo i quiz. Ovunque altrove (caricamento, accesso, home, Gioca, Sfide, tornei, duelli, classifiche, profilo, impostazioni…) suona.
+const QUIZ_SCREENS: Screen[] = ['cityQuiz', 'monumentQuiz', 'regionQuiz', 'natureQuiz'];
 
 export default function App() {
   return (
@@ -254,6 +257,12 @@ function AppContent() {
 
   // The same counter is shown in red on the trophy of the tab bar, on every screen.
   useEffect(() => { setTabBadge('challenges', duelBadge); }, [duelBadge]);
+
+  // Audio: le impostazioni si leggono subito; la musica suona in ogni schermata tranne i quiz (dissolvenza in entrata e in uscita).
+  useEffect(() => { void initSound(); }, []);
+  useEffect(() => { setMusicWanted(!QUIZ_SCREENS.includes(screen)); }, [screen]);
+  // Figurina del giorno: il suono parte quando compare la finestra (dopo il premio giornaliero, se c'e').
+  useEffect(() => { if (!dailyReward && cardDrop) playSound('card'); }, [dailyReward, cardDrop]);
 
   useEffect(() => {
     if (!authUser) {

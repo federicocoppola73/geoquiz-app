@@ -34,3 +34,9 @@ python tools/dati/incorpora_dati.py ../geoquiz-data/generated
 - Link: `SHARE_URL` (`https://fcdeveloperapps.github.io/terrahound/`) è una pagina di reindirizzamento (sorgente in `web/`, da pubblicare su GitHub Pages). In `web/index.html` `IOS_URL` è ancora la ricerca nell’App Store: va sostituito con il link diretto dell’app. Se cambia l'indirizzo, rigenera `assets/ui/qr_terrahound.png`.
 - Icone: `python scripts/generate_badges.py` (serve `rsvg-convert`).
 - **Regole Firestore da ripubblicare** (sezione `badges`) e **nuova build** (due librerie native nuove).
+
+## Suoni e musica
+
+- Effetti (`assets/audio/correct.wav`, `wrong.wav`, `badge.wav`, `card.wav`): risposta giusta/sbagliata (carta di esito dei quiz), badge appena sbloccato (arpa, flauto e vento di spedizione), figurina del giorno (mappa che si apre e timbro da passaporto). Musica (`music.wav`, loop di circa 21 s, 92 BPM, re maggiore, chitarra, flauto, tamburo e shaker): in tutte le schermate tranne i quiz, con dissolvenza in entrata e in uscita; l'elenco delle schermate senza musica e' `QUIZ_SCREENS` in `App.tsx`.
+- Servizio: `src/services/sound.ts` (`playSound`, `setMusicWanted`, impostazioni salvate in AsyncStorage). In Impostazioni ci sono due interruttori (effetti e musica, testi in `src/i18n/soundCopy.ts`). Con il telefono in silenzioso non si sente nulla; la musica si ferma quando l'app va in background. Qualunque errore audio viene ignorato.
+- I file si rigenerano con `python3 scripts/generate_audio.py` (numpy e scipy; tutto sintetizzato, nessun campione esterno, nessuna licenza da rispettare). Dipendenza: `expo-audio`, quindi per gli store serve una build nativa nuova (in Expo Go funziona).
