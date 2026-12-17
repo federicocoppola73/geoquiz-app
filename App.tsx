@@ -38,6 +38,8 @@ import { claimBonus, subscribeClaimedBonuses } from './src/services/bonuses';
 import AuthScreen from './src/screens/AuthScreen';
 import GeoQuizScreen from './src/screens/GeoQuizScreen';
 import type { PlayMode } from './src/screens/PlayScreen';
+import ChronoQuizScreen from './src/screens/ChronoQuizScreen';
+import type { ChronoMode } from './src/utils/chronology';
 import SettingsScreen from './src/screens/SettingsScreen';
 import { flushPendingReports } from './src/services/reports';
 import ProfileScreen from './src/screens/ProfileScreen';
@@ -66,9 +68,9 @@ import { initSound, playSound, setMusicWanted } from './src/services/sound';
 
 const LANGUAGE_KEY = '@terrahound/language';
 
-type Screen = 'splash' | 'gate' | 'home' | 'challenges' | 'play' | 'cityQuiz' | 'monumentQuiz' | 'regionQuiz' | 'natureQuiz' | 'settings' | 'profile' | 'matchHistory' | 'statistics' | 'leaderboard' | 'tournament' | 'duels' | 'collections' | 'badges';
+type Screen = 'splash' | 'gate' | 'home' | 'challenges' | 'play' | 'cityQuiz' | 'monumentQuiz' | 'regionQuiz' | 'natureQuiz' | 'chronoQuiz' | 'settings' | 'profile' | 'matchHistory' | 'statistics' | 'leaderboard' | 'tournament' | 'duels' | 'collections' | 'badges';
 // Schermate in cui la musica NON suona: solo i quiz. Ovunque altrove (caricamento, accesso, home, Gioca, Sfide, tornei, duelli, classifiche, profilo, impostazioni…) suona.
-const QUIZ_SCREENS: Screen[] = ['cityQuiz', 'monumentQuiz', 'regionQuiz', 'natureQuiz'];
+const QUIZ_SCREENS: Screen[] = ['cityQuiz', 'monumentQuiz', 'regionQuiz', 'natureQuiz', 'chronoQuiz'];
 
 export default function App() {
   return (
@@ -86,6 +88,7 @@ function AppContent() {
   });
   const [hints, setHints] = useState<HintInventory>({ fiftyFifty: 0, revealAnswer: 0 });
   const [screen, setScreen] = useState<Screen>('splash');
+  const [chronoMode, setChronoMode] = useState<ChronoMode>('northsouth');
   const [locale, setLocale] = useState<SupportedLocale | null>(null);
   const [settingsLoaded, setSettingsLoaded] = useState(false);
   const [authUser, setAuthUser] = useState<User | null>(null);
@@ -182,7 +185,7 @@ function AppContent() {
       }
 
       // Quiz screens own their exit confirmation and handle this event first.
-      if (screen === 'cityQuiz' || screen === 'monumentQuiz' || screen === 'regionQuiz' || screen === 'natureQuiz') {
+      if (screen === 'cityQuiz' || screen === 'monumentQuiz' || screen === 'regionQuiz' || screen === 'natureQuiz' || screen === 'chronoQuiz') {
         return false;
       }
 
@@ -394,10 +397,14 @@ function AppContent() {
     setDuelRun(null);
     setScreen('duels');
   }, [lastNotification, authUser, screen]);
-  const quizScreens: Record<PlayMode, Screen> = { city: 'cityQuiz', monument: 'monumentQuiz', region: 'regionQuiz', nature: 'natureQuiz' };
-  const startMode = (mode: PlayMode) => { setDailyRun(false); setDuelRun(null); setScreen(quizScreens[mode]); };
+  const quizScreens: Record<QuizMode, Screen> = { city: 'cityQuiz', monument: 'monumentQuiz', region: 'regionQuiz', nature: 'natureQuiz' };
+  const startMode = (mode: PlayMode) => {
+    setDailyRun(false); setDuelRun(null);
+    if (mode === 'chrono-northsouth' || mode === 'chrono-measures') { setChronoMode(mode === 'chrono-northsouth' ? 'northsouth' : 'measures'); setScreen('chronoQuiz'); return; }
+    setScreen(quizScreens[mode]);
+  };
   const startDuel = (run: DuelRun) => { setDailyRun(false); setDuelRun(run); setScreen(quizScreens[run.mode]); };
-  const quizScreenNames: Record<string, true> = { cityQuiz: true, monumentQuiz: true, regionQuiz: true, natureQuiz: true };
+  const quizScreenNames: Record<string, true> = { cityQuiz: true, monumentQuiz: true, regionQuiz: true, natureQuiz: true, chronoQuiz: true };
   // Badge: si controllano i traguardi dopo ogni cambio di XP/punti (fine round), dopo il premio giornaliero e a ogni cambio schermata, mai durante un quiz.
   useEffect(() => {
     if (!authUser || !userProfile || dailyClaimAttemptedUid !== authUser.uid || screen in quizScreenNames) return;
@@ -474,6 +481,7 @@ function AppContent() {
   if (screen === 'settings') {
     return <SettingsScreen locale={activeLocale} nickname={userProfile?.nickname ?? authUser.displayName ?? 'Player'} authUser={authUser} selectedLocale={locale} onChangeLocale={changeLocale} onBack={() => setScreen('home')} />;
   }
+  if (screen === 'chronoQuiz') return <ChronoQuizScreen key={chronoMode} mode={chronoMode} locale={activeLocale} onBack={() => setScreen('play')} />;
   if (screen === 'cityQuiz' || screen === 'monumentQuiz' || screen === 'regionQuiz' || screen === 'natureQuiz') {
     const kind = screen === 'cityQuiz' ? 'city' : screen === 'monumentQuiz' ? 'monument' : screen === 'natureQuiz' ? 'nature' : 'region';
     return <GeoQuizScreen key={kind} kind={kind} locale={activeLocale} daily={dailyRun ? dailyTemplate : null} duel={duelRun} onBack={leaveQuiz} />;

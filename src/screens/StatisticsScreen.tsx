@@ -14,6 +14,8 @@ const MODES = [
   { id:'monument', labels:{it:'MONUMENTI',en:'LANDMARKS',es:'MONUMENTOS',fr:'MONUMENTS',de:'DENKMÄLER'} },
   { id:'region', labels:{it:'REGIONI',en:'REGIONS',es:'REGIONES',fr:'RÉGIONS',de:'REGIONEN'} },
   { id:'nature', labels:{it:'NATURA',en:'NATURE',es:'NATURALEZA',fr:'NATURE',de:'NATUR'} },
+  { id:'chrono-northsouth', labels:{it:'CHRONO NORD-SUD',en:'CHRONO NORTH-SOUTH',es:'CHRONO NORTE-SUR',fr:'CHRONO NORD-SUD',de:'CHRONO NORD-SÜD'} },
+  { id:'chrono-measures', labels:{it:'CHRONO MISURE',en:'CHRONO MEASURES',es:'CHRONO MEDIDAS',fr:'CHRONO MESURES',de:'CHRONO MESSUNGEN'} },
 ] as const;
 
 const EMPTY_STATS = (): ModeStats => ({ matches: 0, correctAnswers: 0, totalQuestions: 0 });

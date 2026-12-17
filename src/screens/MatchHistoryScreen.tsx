@@ -18,6 +18,12 @@ const MODE_LABELS: Record<string, Record<SupportedLocale, string>> = {
   career: { it:'Carriera', en:'Career Path', es:'Trayectoria', fr:'Parcours', de:'Karriereweg' },
   stadium: { it:'Stadio', en:'Stadium', es:'Estadio', fr:'Stade', de:'Stadion' },
   coach: { it:'Allenatore', en:'Coach Path', es:'Entrenador', fr:'Entraîneur', de:'Trainer' },
+  city: { it:'Città ID', en:'City ID', es:'Ciudad ID', fr:'Ville ID', de:'Stadt-ID' },
+  monument: { it:'Monumento ID', en:'Landmark ID', es:'Monumento ID', fr:'Monument ID', de:'Denkmal-ID' },
+  region: { it:'Regione ID', en:'Region ID', es:'Región ID', fr:'Région ID', de:'Regionen-ID' },
+  nature: { it:'Natura ID', en:'Nature ID', es:'Naturaleza ID', fr:'Nature ID', de:'Natur-ID' },
+  'chrono-northsouth': { it:'Chrono Nord-Sud', en:'Chrono North-South', es:'Chrono Norte-Sur', fr:'Chrono Nord-Sud', de:'Chrono Nord-Süd' },
+  'chrono-measures': { it:'Chrono Misure', en:'Chrono Measures', es:'Chrono Medidas', fr:'Chrono Mesures', de:'Chrono Messungen' },
 };
 
 export default function MatchHistoryScreen({ locale, authUser, onBack }: Props) {

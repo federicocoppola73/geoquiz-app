@@ -52,7 +52,9 @@ async function earnedLevel(uid: string, badge: BadgeDef): Promise<number> {
     case 'explorer':
     case 'landmark':
     case 'cartographer':
-    case 'naturalist': {
+    case 'naturalist':
+    case 'navigator':
+    case 'surveyor': {
       // Una modalità per badge: conta i round completati in quella modalità.
       const rounds = await getCountFromServer(query(resultsCollection(uid), where('mode', '==', MODE_BADGES[badge.id])));
       return levelForCount(badge, rounds.data().count);

@@ -25,6 +25,8 @@ export const img = {
   modeMonument: require('../../../assets/ui/mode_monument.jpg'),
   modeRegion: require('../../../assets/ui/mode_region.jpg'),
   modeNature: require('../../../assets/ui/mode_nature.jpg'),
+  modeChronoNorthSouth: require('../../../assets/ui/mode_chrono_northsouth.jpg'),
+  modeChronoMeasures: require('../../../assets/ui/mode_chrono_measures.jpg'),
   tabHomeOn: require('../../../assets/ui/tab_home_on.png'),
   tabHomeOff: require('../../../assets/ui/tab_home_off.png'),
   tabTrophyOn: require('../../../assets/ui/tab_trophy_on.png'),

@@ -6,7 +6,8 @@ import type { SupportedLocale } from '../i18n/locales';
 import { kkCopy } from '../i18n/kkCopy';
 import type { QuizMode } from '../data/challenges';
 
-export type PlayMode = QuizMode;
+export type ChronoPlayMode = 'chrono-northsouth' | 'chrono-measures';
+export type PlayMode = QuizMode | ChronoPlayMode;
 import KKScreen from '../components/kk/KKScreen';
 import { img } from '../components/kk/images';
 import { Art, KText, ScreenHeaderBack } from '../components/kk/parts';
@@ -26,6 +27,8 @@ const modes: { mode: PlayMode; lines: [string, string]; art: number; border: str
   { mode: 'monument', lines: ['LANDMARK', 'ID'], art: img.modeMonument, border: 'rgba(205,150,255,0.9)', ratio: 1.03 },
   { mode: 'region', lines: ['REGION', 'ID'], art: img.modeRegion, border: 'rgba(120,235,150,0.9)', ratio: 1.03 },
   { mode: 'nature', lines: ['NATURE', 'ID'], art: img.modeNature, border: 'rgba(90,215,235,0.9)', ratio: 1.03 },
+  { mode: 'chrono-northsouth', lines: ['CHRONO', 'NORTH-SOUTH'], art: img.modeChronoNorthSouth, border: 'rgba(120,235,150,0.9)', ratio: 1.03 },
+  { mode: 'chrono-measures', lines: ['CHRONO', 'MEASURES'], art: img.modeChronoMeasures, border: 'rgba(255,170,70,0.9)', ratio: 1.03 },
 ];
 
 export default function PlayScreen({ locale, hints, onStartMode, onBack, onTabPress }: Props) {
@@ -101,7 +104,7 @@ function ModeTile({ s, item, onPress, width }: { s: (n: number) => number; item:
           <Art source={item.art} resizeMode="stretch" />
           <View style={{ position: 'absolute', left: s(10), right: s(10), top: '58%', bottom: s(6 * k), alignItems: 'center', justifyContent: 'center' }}>
             {item.lines.map((line) => (
-              <KText key={line} style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(29 * k), lineHeight: s(32 * k), color: kk.white, textShadowColor: 'rgba(0,0,0,0.55)', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 3 }}>{line}</KText>
+              <KText key={line} numberOfLines={1} adjustsFontSizeToFit style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(29 * k), lineHeight: s(32 * k), color: kk.white, textShadowColor: 'rgba(0,0,0,0.55)', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 3 }}>{line}</KText>
             ))}
           </View>
         </View>
