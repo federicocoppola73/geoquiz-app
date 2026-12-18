@@ -1,6 +1,7 @@
 import type { Localized } from './challenges';
 import { pickFactByDate, type AutoFacts } from './factOfDay';
 import OGGI from './oggi.json';
+import { getFacts } from '../services/factsData';
 
 export type WorldFact = { year: number; md?: string; title: Localized; text: Localized };
 
@@ -262,5 +263,6 @@ export const WORLD_FACTS: WorldFact[] = [
 ];
 
 export function pickFactOfTheDay(now: Date = new Date()): WorldFact {
-  return pickFactByDate(WORLD_FACTS, OGGI as unknown as AutoFacts, now) as WorldFact;
+  const f = getFacts();   // fatti scaricati, se ci sono
+  return pickFactByDate((f?.hand as WorldFact[] | undefined) ?? WORLD_FACTS, f?.auto ?? (OGGI as unknown as AutoFacts), now) as WorldFact;
 }
