@@ -1,11 +1,13 @@
 import type { Localized } from './challenges';
+import { pickFactByDate, type AutoFacts } from './factOfDay';
+import OGGI from './oggi.json';
 
-export type WorldFact = { year: number; title: Localized; text: Localized };
+export type WorldFact = { year: number; md?: string; title: Localized; text: Localized };
 
 /** "Oggi nel mondo": un fatto al giorno, scelto in base al giorno dell'anno (vedi pickFactOfTheDay). */
 export const WORLD_FACTS: WorldFact[] = [
   {
-    year: 1953,
+    year: 1953, md: '05-29',
     title: { it: 'Prima salita sull’Everest', en: 'First ascent of Everest', es: 'Primera ascensión al Everest', fr: 'Première ascension de l’Everest', de: 'Erstbesteigung des Everest' },
     text: {
       it: 'Il 29 maggio 1953 Edmund Hillary e Tenzing Norgay raggiungono la vetta dell’Everest, la montagna più alta della Terra.',
@@ -16,7 +18,7 @@ export const WORLD_FACTS: WorldFact[] = [
     },
   },
   {
-    year: 1869,
+    year: 1869, md: '11-17',
     title: { it: 'Si apre il canale di Suez', en: 'The Suez Canal opens', es: 'Se inaugura el canal de Suez', fr: 'Inauguration du canal de Suez', de: 'Der Sueskanal wird eröffnet' },
     text: {
       it: 'Il canale di Suez, in Egitto, collega il Mediterraneo al Mar Rosso e accorcia le rotte tra Europa e Asia.',
@@ -27,7 +29,7 @@ export const WORLD_FACTS: WorldFact[] = [
     },
   },
   {
-    year: 1914,
+    year: 1914, md: '08-15',
     title: { it: 'Si apre il canale di Panama', en: 'The Panama Canal opens', es: 'Se inaugura el canal de Panamá', fr: 'Ouverture du canal de Panama', de: 'Der Panamakanal wird eröffnet' },
     text: {
       it: 'Il canale di Panama unisce l’Atlantico al Pacifico e permette alle navi di evitare il lungo giro attorno al Sud America.',
@@ -38,7 +40,7 @@ export const WORLD_FACTS: WorldFact[] = [
     },
   },
   {
-    year: 1911,
+    year: 1911, md: '12-14',
     title: { it: 'Amundsen al Polo Sud', en: 'Amundsen at the South Pole', es: 'Amundsen en el Polo Sur', fr: 'Amundsen au pôle Sud', de: 'Amundsen am Südpol' },
     text: {
       it: 'Il 14 dicembre 1911 l’esploratore norvegese Roald Amundsen è il primo a raggiungere il Polo Sud, in Antartide.',
@@ -49,7 +51,7 @@ export const WORLD_FACTS: WorldFact[] = [
     },
   },
   {
-    year: 1522,
+    year: 1522, md: '09-06',
     title: { it: 'Il primo giro del mondo', en: 'The first trip around the world', es: 'La primera vuelta al mundo', fr: 'Le premier tour du monde', de: 'Die erste Weltumsegelung' },
     text: {
       it: 'Il 6 settembre 1522 la nave Victoria, guidata da Juan Sebastián Elcano, rientra in Spagna: è la prima circumnavigazione del globo.',
@@ -60,7 +62,7 @@ export const WORLD_FACTS: WorldFact[] = [
     },
   },
   {
-    year: 1911,
+    year: 1911, md: '07-24',
     title: { it: 'Machu Picchu davanti al mondo', en: 'Machu Picchu meets the world', es: 'Machu Picchu ante el mundo', fr: 'Le Machu Picchu face au monde', de: 'Machu Picchu und die Welt' },
     text: {
       it: 'Nel 1911 l’esploratore Hiram Bingham porta all’attenzione internazionale la città inca di Machu Picchu, sulle Ande del Perù.',
@@ -82,7 +84,7 @@ export const WORLD_FACTS: WorldFact[] = [
     },
   },
   {
-    year: 1492,
+    year: 1492, md: '10-12',
     title: { it: 'Colombo sbarca nelle Americhe', en: 'Columbus lands in the Americas', es: 'Colón llega a América', fr: 'Colomb débarque aux Amériques', de: 'Kolumbus erreicht Amerika' },
     text: {
       it: 'Il 12 ottobre 1492 Cristoforo Colombo, partito per cercare una rotta verso l’Asia, approda su un’isola delle Bahamas: per gli europei è l’inizio dei viaggi verso le Americhe.',
@@ -93,7 +95,7 @@ export const WORLD_FACTS: WorldFact[] = [
     },
   },
   {
-    year: 1498,
+    year: 1498, md: '05-20',
     title: { it: 'Vasco da Gama in India', en: 'Vasco da Gama reaches India', es: 'Vasco da Gama llega a la India', fr: 'Vasco de Gama en Inde', de: 'Vasco da Gama erreicht Indien' },
     text: {
       it: 'Il 20 maggio 1498 Vasco da Gama getta l’ancora a Calicut, in India, dopo aver doppiato l’Africa: è la prima rotta marittima dall’Europa all’India.',
@@ -104,7 +106,7 @@ export const WORLD_FACTS: WorldFact[] = [
     },
   },
   {
-    year: 1768,
+    year: 1768, md: '08-26',
     title: { it: 'Cook parte con l’Endeavour', en: 'Cook sets sail in the Endeavour', es: 'Cook zarpa con el Endeavour', fr: 'Cook appareille avec l’Endeavour', de: 'Cook sticht mit der Endeavour in See' },
     text: {
       it: 'Il 26 agosto 1768 James Cook salpa da Plymouth con l’Endeavour: il viaggio lo porterà a circumnavigare la Nuova Zelanda e a cartografare la costa orientale dell’Australia.',
@@ -115,7 +117,7 @@ export const WORLD_FACTS: WorldFact[] = [
     },
   },
   {
-    year: 1815,
+    year: 1815, md: '04-10',
     title: { it: 'L’eruzione del Tambora', en: 'Tambora erupts', es: 'Erupciona el Tambora', fr: 'L’éruption du Tambora', de: 'Der Ausbruch des Tambora' },
     text: {
       it: 'Ad aprile 1815 erutta il vulcano Tambora, in Indonesia: è la più potente eruzione degli ultimi secoli. L’anno dopo, nel 1816, in Europa e in America non ci fu l’estate.',
@@ -126,7 +128,7 @@ export const WORLD_FACTS: WorldFact[] = [
     },
   },
   {
-    year: 1883,
+    year: 1883, md: '08-27',
     title: { it: 'Esplode il Krakatoa', en: 'Krakatoa explodes', es: 'Estalla el Krakatoa', fr: 'Explosion du Krakatoa', de: 'Der Krakatau explodiert' },
     text: {
       it: 'Il 27 agosto 1883 il vulcano Krakatoa, tra Sumatra e Giava, esplode: il boato si sente a migliaia di chilometri e le onde del maremoto causano decine di migliaia di vittime.',
@@ -137,7 +139,7 @@ export const WORLD_FACTS: WorldFact[] = [
     },
   },
   {
-    year: 1889,
+    year: 1889, md: '03-31',
     title: { it: 'Inaugurata la Tour Eiffel', en: 'The Eiffel Tower opens', es: 'Se inaugura la Torre Eiffel', fr: 'Inauguration de la tour Eiffel', de: 'Der Eiffelturm wird eingeweiht' },
     text: {
       it: 'Il 31 marzo 1889 a Parigi viene inaugurata la Tour Eiffel, alta 300 metri: per quarant’anni sarà la struttura più alta del mondo.',
@@ -148,7 +150,7 @@ export const WORLD_FACTS: WorldFact[] = [
     },
   },
   {
-    year: 1922,
+    year: 1922, md: '11-04',
     title: { it: 'La tomba di Tutankhamon', en: 'Tutankhamun’s tomb', es: 'La tumba de Tutankamón', fr: 'Le tombeau de Toutankhamon', de: 'Das Grab des Tutanchamun' },
     text: {
       it: 'Il 4 novembre 1922 la squadra dell’archeologo Howard Carter trova nella Valle dei Re il primo gradino che porta alla tomba di Tutankhamon, rimasta intatta per oltre tremila anni.',
@@ -159,7 +161,7 @@ export const WORLD_FACTS: WorldFact[] = [
     },
   },
   {
-    year: 1926,
+    year: 1926, md: '05-12',
     title: { it: 'Sopra il Polo Nord', en: 'Over the North Pole', es: 'Sobre el Polo Norte', fr: 'Au-dessus du pôle Nord', de: 'Über den Nordpol' },
     text: {
       it: 'Il 12 maggio 1926 il dirigibile Norge, guidato da Amundsen e Nobile, sorvola il Polo Nord partendo dalle Svalbard e atterra in Alaska.',
@@ -170,7 +172,7 @@ export const WORLD_FACTS: WorldFact[] = [
     },
   },
   {
-    year: 1959,
+    year: 1959, md: '12-01',
     title: { it: 'Il Trattato Antartico', en: 'The Antarctic Treaty', es: 'El Tratado Antártico', fr: 'Le traité sur l’Antarctique', de: 'Der Antarktisvertrag' },
     text: {
       it: 'Il 1° dicembre 1959 dodici paesi firmano a Washington il Trattato Antartico: il continente è riservato alla pace e alla ricerca scientifica.',
@@ -181,7 +183,7 @@ export const WORLD_FACTS: WorldFact[] = [
     },
   },
   {
-    year: 1960,
+    year: 1960, md: '01-23',
     title: { it: 'Il punto più profondo del mare', en: 'The deepest point in the sea', es: 'El punto más profundo del mar', fr: 'Le point le plus profond de la mer', de: 'Der tiefste Punkt des Meeres' },
     text: {
       it: 'Il 23 gennaio 1960 Jacques Piccard e Don Walsh scendono con il batiscafo Trieste nella Fossa delle Marianne, a quasi 11.000 metri: è il punto più profondo degli oceani.',
@@ -192,7 +194,7 @@ export const WORLD_FACTS: WorldFact[] = [
     },
   },
   {
-    year: 1980,
+    year: 1980, md: '05-18',
     title: { it: 'L’eruzione del Mount St. Helens', en: 'Mount St. Helens erupts', es: 'Erupciona el monte St. Helens', fr: 'L’éruption du mont Saint Helens', de: 'Der Mount St. Helens bricht aus' },
     text: {
       it: 'Il 18 maggio 1980 il vulcano Mount St. Helens, nello stato di Washington, erutta: il fianco della montagna crolla e la cima si abbassa di circa 400 metri.',
@@ -203,7 +205,7 @@ export const WORLD_FACTS: WorldFact[] = [
     },
   },
   {
-    year: 1989,
+    year: 1989, md: '11-09',
     title: { it: 'Cade il Muro di Berlino', en: 'The Berlin Wall falls', es: 'Cae el Muro de Berlín', fr: 'Chute du mur de Berlin', de: 'Die Berliner Mauer fällt' },
     text: {
       it: 'Il 9 novembre 1989 il governo della Germania Est apre i confini: i berlinesi attraversano il Muro, che divideva la città da 28 anni.',
@@ -214,7 +216,7 @@ export const WORLD_FACTS: WorldFact[] = [
     },
   },
   {
-    year: 1990,
+    year: 1990, md: '10-03',
     title: { it: 'La Germania si riunifica', en: 'Germany is reunified', es: 'Alemania se reunifica', fr: 'La réunification de l’Allemagne', de: 'Deutschland wird wiedervereinigt' },
     text: {
       it: 'Il 3 ottobre 1990 la Germania Est e la Germania Ovest tornano a essere un solo Stato, con Berlino capitale.',
@@ -225,7 +227,7 @@ export const WORLD_FACTS: WorldFact[] = [
     },
   },
   {
-    year: 1997,
+    year: 1997, md: '07-01',
     title: { it: 'Hong Kong torna alla Cina', en: 'Hong Kong returns to China', es: 'Hong Kong vuelve a China', fr: 'Hong Kong rendu à la Chine', de: 'Hongkong kehrt zu China zurück' },
     text: {
       it: 'Il 1° luglio 1997 il Regno Unito restituisce Hong Kong alla Cina dopo 156 anni di dominio britannico.',
@@ -236,7 +238,7 @@ export const WORLD_FACTS: WorldFact[] = [
     },
   },
   {
-    year: 1999,
+    year: 1999, md: '12-31',
     title: { it: 'Il Canale di Panama passa a Panama', en: 'The Panama Canal passes to Panama', es: 'El Canal de Panamá pasa a Panamá', fr: 'Le canal de Panama passe au Panama', de: 'Der Panamakanal geht an Panama' },
     text: {
       it: 'Il 31 dicembre 1999 gli Stati Uniti consegnano il controllo del Canale di Panama allo Stato di Panama, 85 anni dopo la sua apertura.',
@@ -247,7 +249,7 @@ export const WORLD_FACTS: WorldFact[] = [
     },
   },
   {
-    year: 2011,
+    year: 2011, md: '07-09',
     title: { it: 'Nasce il Sudan del Sud', en: 'South Sudan is born', es: 'Nace Sudán del Sur', fr: 'Naissance du Soudan du Sud', de: 'Südsudan wird unabhängig' },
     text: {
       it: 'Il 9 luglio 2011 il Sudan del Sud proclama l’indipendenza dal Sudan: è il più recente Stato riconosciuto dalle Nazioni Unite.',
@@ -260,7 +262,5 @@ export const WORLD_FACTS: WorldFact[] = [
 ];
 
 export function pickFactOfTheDay(now: Date = new Date()): WorldFact {
-  const start = new Date(now.getFullYear(), 0, 0);
-  const dayOfYear = Math.floor((now.getTime() - start.getTime()) / 86400000);
-  return WORLD_FACTS[dayOfYear % WORLD_FACTS.length];
+  return pickFactByDate(WORLD_FACTS, OGGI as unknown as AutoFacts, now) as WorldFact;
 }
