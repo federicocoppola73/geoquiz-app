@@ -3,7 +3,7 @@
     "name": "TerraHound",
     "slug": "terrahound",
     "scheme": "terrahound",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "locales": {
       "it": "./locales/it.json",
       "en": "./locales/en.json",
