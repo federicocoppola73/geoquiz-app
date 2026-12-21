@@ -485,7 +485,7 @@ function AppContent() {
   if (screen === 'settings') {
     return <SettingsScreen locale={activeLocale} nickname={userProfile?.nickname ?? authUser.displayName ?? 'Player'} authUser={authUser} selectedLocale={locale} onChangeLocale={changeLocale} onBack={() => setScreen('home')} />;
   }
-  if (screen === 'chronoQuiz') return <ChronoQuizScreen key={chronoMode} mode={chronoMode} locale={activeLocale} onBack={() => setScreen('play')} />;
+  if (screen === 'chronoQuiz') return <ChronoQuizScreen key={chronoMode} mode={chronoMode} locale={activeLocale} onBack={leaveQuiz} />;
   if (screen === 'cityQuiz' || screen === 'monumentQuiz' || screen === 'regionQuiz' || screen === 'natureQuiz') {
     const kind = screen === 'cityQuiz' ? 'city' : screen === 'monumentQuiz' ? 'monument' : screen === 'natureQuiz' ? 'nature' : 'region';
     return <GeoQuizScreen key={kind} kind={kind} locale={activeLocale} daily={dailyRun ? dailyTemplate : null} duel={duelRun} onBack={leaveQuiz} />;
