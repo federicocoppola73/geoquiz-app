@@ -50,14 +50,22 @@ function buildSources(mode: ChronoMode, data: GeoDataset): ChronoSources | null 
   const height: ChronoEntry[] = [];
   const length: ChronoEntry[] = [];
   const area: ChronoEntry[] = [];
-  // Alcuni elementi stanno in piu' categorie per un errore dei dati (es. il lago Biwa e' anche tra i fiumi): un lago non e' un fiume.
-  const lakeIds = new Set(data.items.nature.filter((item) => item.sub === 'lake').map((item) => item.id));
+  // Alcuni elementi stanno in piu' categorie (un vulcano che e' anche un'isola, il lago Biwa tra i fiumi...): sulle carte si leggerebbe il tipo
+  // sbagliato. Si usano solo quelli di un unico tipo "fisico": montagna/vulcano, fiume o lago.
+  const kindsById = new Map<string, Set<string>>();
+  for (const item of data.items.nature) {
+    const group = item.sub === 'mountain' || item.sub === 'volcano' ? 'height' : (item.sub ?? '');
+    const set = kindsById.get(item.id) ?? new Set<string>();
+    set.add(group);
+    kindsById.set(item.id, set);
+  }
+  const pure = (item: { id: string }, group: string) => (kindsById.get(item.id)?.size ?? 0) === 1 && kindsById.get(item.id)?.has(group) === true;
   const seenHeight = new Set<string>();
   for (const item of data.items.nature) {
-    if ((item.sub === 'mountain' || item.sub === 'volcano') && item.alt && item.alt > 0) {
+    if ((item.sub === 'mountain' || item.sub === 'volcano') && item.alt && item.alt > 0 && pure(item, 'height')) {
       if (!seenHeight.has(item.id)) { seenHeight.add(item.id); height.push({ id: item.id, value: item.alt, fame: item.l }); }
-    } else if (item.sub === 'river' && item.len && item.len > 0 && !lakeIds.has(item.id)) length.push({ id: item.id, value: item.len, fame: item.l });
-    else if (item.sub === 'lake' && item.sup && item.sup > 0 && !VARIABLE_LAKES.some((name) => (item.n[0] ?? '').toLowerCase().includes(name))) area.push({ id: item.id, value: item.sup, fame: item.l });
+    } else if (item.sub === 'river' && item.len && item.len > 0 && pure(item, 'river')) length.push({ id: item.id, value: item.len, fame: item.l });
+    else if (item.sub === 'lake' && item.sup && item.sup > 0 && pure(item, 'lake') && !VARIABLE_LAKES.some((name) => (item.n[0] ?? '').toLowerCase().includes(name))) area.push({ id: item.id, value: item.sup, fame: item.l });
   }
   return height.length + length.length + area.length >= CHRONO_CARDS ? { height, length, area } : null;
 }
