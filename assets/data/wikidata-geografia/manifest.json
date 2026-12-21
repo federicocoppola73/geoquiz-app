@@ -1,40 +1,40 @@
 {
- "versione": "198859e3446f",
+ "versione": "c71c826d9fac",
  "creato": "2026-12-14",
  "fonte": "Wikidata (CC0 1.0), https://www.wikidata.org",
  "voci": {
-  "citta": 10774,
+  "citta": 10767,
   "monumenti": 1641,
-  "regioni": 3291,
+  "regioni": 3226,
   "montagne": 3482,
   "vulcani": 631,
   "laghi": 1307,
   "fiumi": 4346,
-  "isole": 2603,
+  "isole": 2569,
   "deserti": 94,
   "cascate": 129
  },
- "paesi": 219,
+ "paesi": 217,
  "file": [
   {
    "nome": "citta.json",
-   "byte": 1585967,
-   "sha256": "da0a5c8c9682ee71d8645e0d19ba361b89e8e99f534cf207defa5a3016388ba6"
+   "byte": 1584228,
+   "sha256": "1bfc5df3b852d40db3aefb9de88cfe0d3a9053118da59a4777079758ccb80303"
   },
   {
    "nome": "monumenti.json",
-   "byte": 400187,
-   "sha256": "4d1acddaa2c2991d02c06e7e24a4477eb69444251e002b836878661682b21798"
+   "byte": 400110,
+   "sha256": "bf570934db1a53eec693f2190458660f7397f671d3f2b0873cdc713d3cc0caa3"
   },
   {
    "nome": "regioni.json",
-   "byte": 666445,
-   "sha256": "b10b496cb5c8e3516e4d202062d5643a4abeefe80b128bd8df3c661b3ce1dd82"
+   "byte": 652185,
+   "sha256": "3116da76110f677f850e3d7c7579ae708ccc308038b509df955043d6011ebf99"
   },
   {
    "nome": "montagne.json",
-   "byte": 542877,
-   "sha256": "583d3aebe38f7c183bab3a3df3d0c07b6ef07cd9723125434fccf6999382da7f"
+   "byte": 542868,
+   "sha256": "d7c0592d1afe9b8c38918b68bb5a46ef5e2fb8a7b3810313aa7596ab432690b3"
   },
   {
    "nome": "vulcani.json",
@@ -48,18 +48,18 @@
   },
   {
    "nome": "fiumi.json",
-   "byte": 661729,
-   "sha256": "5f35dbf18f903b02a9a7782f741dfd91bd2204d6837f7479ea791bf5ad955d3a"
+   "byte": 661709,
+   "sha256": "4c7f2bf193dc4adf2411a3f34572a7c149b95a392e249c60d9540fb863b88a45"
   },
   {
    "nome": "isole.json",
-   "byte": 384922,
-   "sha256": "18c0f43e4caba639efa834478cca1a18ec317b86e14d44c6427f03298f8fdf6c"
+   "byte": 379073,
+   "sha256": "9c3880aa8cacb87ded938bf084779741a6f674a849f112e32115d6c71961ed2e"
   },
   {
    "nome": "deserti.json",
-   "byte": 16058,
-   "sha256": "43afed46ce9bc5cf2d4fd51252fdc25ac192802d27a948eb79a3f632e68894f8"
+   "byte": 16056,
+   "sha256": "a070577bcc4005b075fb8d0e0a5a42a921a7be21c0f72e046d3c8b3dda749344"
   },
   {
    "nome": "cascate.json",
@@ -68,8 +68,8 @@
   },
   {
    "nome": "nomi.json",
-   "byte": 1523673,
-   "sha256": "e03fafe72c1d35023640614e1b57fc148e1a69cad618df524451506883aab4e8"
+   "byte": 1523615,
+   "sha256": "8929e2d66bd27e6a21c1244bd16e5f29123f87eb38bd8a7b4248d4aed68a0d5c"
   }
  ]
 }
